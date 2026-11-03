@@ -42,6 +42,8 @@ Sob chegada infinita de casos críticos, não há garantia de espera finita aos 
 - Confirmar com o professor a política de cota e os tempos do Miro. O PDF não define tempos clínicos, limiar de alerta, número de guichês ou intervalo de rechamada.
 - Os integrantes devem produzir seus próprios commits reais e compreender o código. Não serão inventadas contribuições, assinaturas ou datas.
 
+**Decisão posterior do usuário em 03/11/2026:** manter o repositório privado por enquanto. A implementação foi publicada na visibilidade existente; a mudança para público permanece pendente, sem alteração automática de acesso.
+
 ## Etapas previstas
 
 1. Análise oficial, decisões e preservação da fonte visual.

@@ -68,3 +68,7 @@
 - Limitações documentadas: uma vaga regular e P1 separado; O(n²) para previsão completa; sem garantia absoluta sob sobrecarga; sem uso clínico, autenticação ou monitor com painel fechado.
 - Pendências externas: nomes/quantidade real de integrantes, contribuições próprias, validação dos parâmetros com docente e visibilidade pública do repositório. Não foram inventados commits de estudantes ou requisitos clínicos.
 
+### Decisão de visibilidade do usuário
+
+Após receber o sistema e os materiais, o usuário solicitou **manter o repositório privado por enquanto**. A configuração foi preservada. A exigência de publicação do enunciado continua como pendência para o grupo resolver antes da entrega; não houve autorização para expor o repositório.
+
