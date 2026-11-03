@@ -25,11 +25,11 @@ Fala-base: “Simulamos uma triagem com cinco prioridades. A classificação é 
 
 | Tempo relativo | Ação na tela | O que mostrar/explicar |
 |---|---|---|
-| 0:00–0:50 | `Cadastro e risco`: preencher nome fictício, idade, profissional, sintomas, protocolo e confirmação; cadastrar P3 | ID/pulseira, decisão humana, entrada no SQL |
-| 0:50–1:20 | Na barra lateral escolher `Prioridades e emergência` e `Preparar cenário em nova base` | P1 em atendimento direto; P2 à frente de P3/P4/P5; dois P3 respeitam chegada/ID |
+| 0:00–0:50 | Em `Cadastro e risco`, escolher `Iniciar cadastro regular` e preencher nome fictício, idade, profissional, sintomas, protocolo e confirmação; cadastrar P3 | ID/pulseira, decisão humana, entrada no SQL |
+| 0:50–1:20 | Abrir `Controles da demonstração` na barra lateral e escolher `Prioridades e emergência` e `Preparar cenário em nova base` | P1 em atendimento direto; P2 à frente de P3/P4/P5; dois P3 respeitam chegada/ID |
 | 1:20–2:10 | Preparar `SLA e reavaliação`; avançar 3 min; abrir `Reavaliação` e registrar prioridade mantida com justificativa | Alerta aos 8 min; acima de 10 excede; reavaliação não apaga espera |
 | 2:10–4:00 | Preparar `Justiça sob fluxo P3`; clicar 4 vezes `Executar um atendimento simulado` | IDs 2,3,4,1; P5 não muda de risco; evento da quarta chamada usa COTA_JUSTICA |
-| 4:00–4:50 | Preparar `Ausência e rechamada`; registrar ausência; avançar 2 min; chamar; registrar segunda ausência | Uma nova tentativa e encerramento AUSENTE; sem terceira chamada |
+| 4:00–4:50 | Preparar `Ausência e rechamada`; abrir Atendimentos e registrar ausência; avançar 2 min; chamar na Fila de espera; registrar a segunda ausência em Atendimentos | Uma nova tentativa e encerramento AUSENTE; sem terceira chamada |
 | 4:50–5:35 | Preparar `Estresse (200 pacientes)` | 200 registros, ordenação e painel funcional; teste de carga didático |
 | 5:35–7:00 | Preparar novamente `Justiça sob fluxo P3`, executar 4 atendimentos e abrir `Histórico e SQL`; baixar auditoria | Entradas/saídas, filas antes/depois e arquivo SQL executável com 21 eventos |
 

@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-03T20:20:56.684Z",
+  "title": "Sistema visual da Triagem Hospitalar",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Azul-marinho",
+        "canonical": "#15283f",
+        "tonalRamp": ["oklch(15% 0.0498 254.1)", "oklch(26% 0.0498 254.1)", "oklch(38% 0.0498 254.1)", "oklch(49% 0.0498 254.1)", "oklch(61% 0.0498 254.1)", "oklch(72% 0.0498 254.1)", "oklch(84% 0.0498 254.1)", "oklch(95% 0.0498 254.1)"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Azul-ardósia",
+        "canonical": "#5f7289",
+        "tonalRamp": ["oklch(15% 0.0426 253.4)", "oklch(26% 0.0426 253.4)", "oklch(38% 0.0426 253.4)", "oklch(49% 0.0426 253.4)", "oklch(61% 0.0426 253.4)", "oklch(72% 0.0426 253.4)", "oklch(84% 0.0426 253.4)", "oklch(95% 0.0426 253.4)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divisória fria",
+        "canonical": "#dfe6ee",
+        "tonalRamp": ["oklch(15% 0.0132 251.6)", "oklch(26% 0.0132 251.6)", "oklch(38% 0.0132 251.6)", "oklch(49% 0.0132 251.6)", "oklch(61% 0.0132 251.6)", "oklch(72% 0.0132 251.6)", "oklch(84% 0.0132 251.6)", "oklch(95% 0.0132 251.6)"]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Fundo cinza-claro",
+        "canonical": "#f5f7fa",
+        "tonalRamp": ["oklch(15% 0.0045 258.3)", "oklch(26% 0.0045 258.3)", "oklch(38% 0.0045 258.3)", "oklch(49% 0.0045 258.3)", "oklch(61% 0.0045 258.3)", "oklch(72% 0.0045 258.3)", "oklch(84% 0.0045 258.3)", "oklch(95% 0.0045 258.3)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Branco de superfície",
+        "canonical": "#ffffff",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(26% 0 0)", "oklch(38% 0 0)", "oklch(49% 0 0)", "oklch(61% 0 0)", "oklch(72% 0 0)", "oklch(84% 0 0)", "oklch(95% 0 0)"]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Petróleo",
+        "canonical": "#167a86",
+        "tonalRamp": ["oklch(15% 0.0861 207.6)", "oklch(26% 0.0861 207.6)", "oklch(38% 0.0861 207.6)", "oklch(49% 0.0861 207.6)", "oklch(61% 0.0861 207.6)", "oklch(72% 0.0861 207.6)", "oklch(84% 0.0861 207.6)", "oklch(95% 0.0861 207.6)"]
+      },
+      "nav-selected": {
+        "role": "secondary",
+        "displayName": "Menta de seleção",
+        "canonical": "#e7f4f0",
+        "tonalRamp": ["oklch(15% 0.0147 175.7)", "oklch(26% 0.0147 175.7)", "oklch(38% 0.0147 175.7)", "oklch(49% 0.0147 175.7)", "oklch(61% 0.0147 175.7)", "oklch(72% 0.0147 175.7)", "oklch(84% 0.0147 175.7)", "oklch(95% 0.0147 175.7)"]
+      },
+      "nav-ink": {
+        "role": "secondary",
+        "displayName": "Petróleo escuro",
+        "canonical": "#124d51",
+        "tonalRamp": ["oklch(15% 0.0583 201.7)", "oklch(26% 0.0583 201.7)", "oklch(38% 0.0583 201.7)", "oklch(49% 0.0583 201.7)", "oklch(61% 0.0583 201.7)", "oklch(72% 0.0583 201.7)", "oklch(84% 0.0583 201.7)", "oklch(95% 0.0583 201.7)"]
+      },
+      "nav-marker": {
+        "role": "secondary",
+        "displayName": "Marca de navegação",
+        "canonical": "#197a70",
+        "tonalRamp": ["oklch(15% 0.086 184.4)", "oklch(26% 0.086 184.4)", "oklch(38% 0.086 184.4)", "oklch(49% 0.086 184.4)", "oklch(61% 0.086 184.4)", "oklch(72% 0.086 184.4)", "oklch(84% 0.086 184.4)", "oklch(95% 0.086 184.4)"]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Contorno de foco",
+        "canonical": "#168b9c",
+        "tonalRamp": ["oklch(15% 0.097 210.5)", "oklch(26% 0.097 210.5)", "oklch(38% 0.097 210.5)", "oklch(49% 0.097 210.5)", "oklch(61% 0.097 210.5)", "oklch(72% 0.097 210.5)", "oklch(84% 0.097 210.5)", "oklch(95% 0.097 210.5)"]
+      },
+      "emergency": {
+        "role": "tertiary",
+        "displayName": "Carmim de emergência",
+        "canonical": "#b71037",
+        "tonalRamp": ["oklch(15% 0.1927 17.8)", "oklch(26% 0.1927 17.8)", "oklch(38% 0.1927 17.8)", "oklch(49% 0.1927 17.8)", "oklch(61% 0.1927 17.8)", "oklch(72% 0.1927 17.8)", "oklch(84% 0.1927 17.8)", "oklch(95% 0.1927 17.8)"]
+      },
+      "emergency-hover": {
+        "role": "tertiary",
+        "displayName": "Carmim profundo",
+        "canonical": "#930928",
+        "tonalRamp": ["oklch(15% 0.1646 18.7)", "oklch(26% 0.1646 18.7)", "oklch(38% 0.1646 18.7)", "oklch(49% 0.1646 18.7)", "oklch(61% 0.1646 18.7)", "oklch(72% 0.1646 18.7)", "oklch(84% 0.1646 18.7)", "oklch(95% 0.1646 18.7)"]
+      },
+      "emergency-surface": {
+        "role": "tertiary",
+        "displayName": "Fundo de emergência e prazo excedido",
+        "canonical": "#fff0f3",
+        "tonalRamp": ["oklch(15% 0.0166 3.6)", "oklch(26% 0.0166 3.6)", "oklch(38% 0.0166 3.6)", "oklch(49% 0.0166 3.6)", "oklch(61% 0.0166 3.6)", "oklch(72% 0.0166 3.6)", "oklch(84% 0.0166 3.6)", "oklch(95% 0.0166 3.6)"]
+      },
+      "p1-ink": {
+        "role": "tertiary",
+        "displayName": "Texto P1",
+        "canonical": "#a6072a",
+        "tonalRamp": ["oklch(15% 0.1818 20)", "oklch(26% 0.1818 20)", "oklch(38% 0.1818 20)", "oklch(49% 0.1818 20)", "oklch(61% 0.1818 20)", "oklch(72% 0.1818 20)", "oklch(84% 0.1818 20)", "oklch(95% 0.1818 20)"]
+      },
+      "p1-bg": {
+        "role": "tertiary",
+        "displayName": "Fundo P1",
+        "canonical": "#fde7ec",
+        "tonalRamp": ["oklch(15% 0.0248 2.1)", "oklch(26% 0.0248 2.1)", "oklch(38% 0.0248 2.1)", "oklch(49% 0.0248 2.1)", "oklch(61% 0.0248 2.1)", "oklch(72% 0.0248 2.1)", "oklch(84% 0.0248 2.1)", "oklch(95% 0.0248 2.1)"]
+      },
+      "p2-ink": {
+        "role": "tertiary",
+        "displayName": "Texto P2",
+        "canonical": "#9a4305",
+        "tonalRamp": ["oklch(15% 0.1323 47.4)", "oklch(26% 0.1323 47.4)", "oklch(38% 0.1323 47.4)", "oklch(49% 0.1323 47.4)", "oklch(61% 0.1323 47.4)", "oklch(72% 0.1323 47.4)", "oklch(84% 0.1323 47.4)", "oklch(95% 0.1323 47.4)"]
+      },
+      "p2-bg": {
+        "role": "tertiary",
+        "displayName": "Fundo P2",
+        "canonical": "#fff0e2",
+        "tonalRamp": ["oklch(15% 0.0247 65.6)", "oklch(26% 0.0247 65.6)", "oklch(38% 0.0247 65.6)", "oklch(49% 0.0247 65.6)", "oklch(61% 0.0247 65.6)", "oklch(72% 0.0247 65.6)", "oklch(84% 0.0247 65.6)", "oklch(95% 0.0247 65.6)"]
+      },
+      "p3-ink": {
+        "role": "tertiary",
+        "displayName": "Texto P3",
+        "canonical": "#775800",
+        "tonalRamp": ["oklch(15% 0.0984 84.7)", "oklch(26% 0.0984 84.7)", "oklch(38% 0.0984 84.7)", "oklch(49% 0.0984 84.7)", "oklch(61% 0.0984 84.7)", "oklch(72% 0.0984 84.7)", "oklch(84% 0.0984 84.7)", "oklch(95% 0.0984 84.7)"]
+      },
+      "p3-bg": {
+        "role": "tertiary",
+        "displayName": "Fundo P3",
+        "canonical": "#fff4cf",
+        "tonalRamp": ["oklch(15% 0.0494 93.4)", "oklch(26% 0.0494 93.4)", "oklch(38% 0.0494 93.4)", "oklch(49% 0.0494 93.4)", "oklch(61% 0.0494 93.4)", "oklch(72% 0.0494 93.4)", "oklch(84% 0.0494 93.4)", "oklch(95% 0.0494 93.4)"]
+      },
+      "p4-ink": {
+        "role": "tertiary",
+        "displayName": "Texto P4",
+        "canonical": "#17623e",
+        "tonalRamp": ["oklch(15% 0.0933 157.5)", "oklch(26% 0.0933 157.5)", "oklch(38% 0.0933 157.5)", "oklch(49% 0.0933 157.5)", "oklch(61% 0.0933 157.5)", "oklch(72% 0.0933 157.5)", "oklch(84% 0.0933 157.5)", "oklch(95% 0.0933 157.5)"]
+      },
+      "p4-bg": {
+        "role": "tertiary",
+        "displayName": "Fundo P4",
+        "canonical": "#e3f2ea",
+        "tonalRamp": ["oklch(15% 0.0191 162.9)", "oklch(26% 0.0191 162.9)", "oklch(38% 0.0191 162.9)", "oklch(49% 0.0191 162.9)", "oklch(61% 0.0191 162.9)", "oklch(72% 0.0191 162.9)", "oklch(84% 0.0191 162.9)", "oklch(95% 0.0191 162.9)"]
+      },
+      "p5-ink": {
+        "role": "tertiary",
+        "displayName": "Texto P5",
+        "canonical": "#284d9c",
+        "tonalRamp": ["oklch(15% 0.1359 263.1)", "oklch(26% 0.1359 263.1)", "oklch(38% 0.1359 263.1)", "oklch(49% 0.1359 263.1)", "oklch(61% 0.1359 263.1)", "oklch(72% 0.1359 263.1)", "oklch(84% 0.1359 263.1)", "oklch(95% 0.1359 263.1)"]
+      },
+      "p5-bg": {
+        "role": "tertiary",
+        "displayName": "Fundo P5",
+        "canonical": "#e7ecfc",
+        "tonalRamp": ["oklch(15% 0.0222 272.1)", "oklch(26% 0.0222 272.1)", "oklch(38% 0.0222 272.1)", "oklch(49% 0.0222 272.1)", "oklch(61% 0.0222 272.1)", "oklch(72% 0.0222 272.1)", "oklch(84% 0.0222 272.1)", "oklch(95% 0.0222 272.1)"]
+      },
+      "sla-within-ink": {
+        "role": "tertiary",
+        "displayName": "Texto de prazo regular",
+        "canonical": "#176747",
+        "tonalRamp": ["oklch(15% 0.0917 161.5)", "oklch(26% 0.0917 161.5)", "oklch(38% 0.0917 161.5)", "oklch(49% 0.0917 161.5)", "oklch(61% 0.0917 161.5)", "oklch(72% 0.0917 161.5)", "oklch(84% 0.0917 161.5)", "oklch(95% 0.0917 161.5)"]
+      },
+      "sla-within-bg": {
+        "role": "tertiary",
+        "displayName": "Fundo de prazo regular",
+        "canonical": "#e8f7f0",
+        "tonalRamp": ["oklch(15% 0.0183 166.4)", "oklch(26% 0.0183 166.4)", "oklch(38% 0.0183 166.4)", "oklch(49% 0.0183 166.4)", "oklch(61% 0.0183 166.4)", "oklch(72% 0.0183 166.4)", "oklch(84% 0.0183 166.4)", "oklch(95% 0.0183 166.4)"]
+      },
+      "sla-risk-ink": {
+        "role": "tertiary",
+        "displayName": "Texto de prazo em risco",
+        "canonical": "#805200",
+        "tonalRamp": ["oklch(15% 0.1024 72.2)", "oklch(26% 0.1024 72.2)", "oklch(38% 0.1024 72.2)", "oklch(49% 0.1024 72.2)", "oklch(61% 0.1024 72.2)", "oklch(72% 0.1024 72.2)", "oklch(84% 0.1024 72.2)", "oklch(95% 0.1024 72.2)"]
+      },
+      "sla-risk-bg": {
+        "role": "tertiary",
+        "displayName": "Fundo de prazo em risco",
+        "canonical": "#fff4d8",
+        "tonalRamp": ["oklch(15% 0.0384 89.1)", "oklch(26% 0.0384 89.1)", "oklch(38% 0.0384 89.1)", "oklch(49% 0.0384 89.1)", "oklch(61% 0.0384 89.1)", "oklch(72% 0.0384 89.1)", "oklch(84% 0.0384 89.1)", "oklch(95% 0.0384 89.1)"]
+      },
+      "sla-overdue-ink": {
+        "role": "tertiary",
+        "displayName": "Texto de prazo excedido",
+        "canonical": "#b10c32",
+        "tonalRamp": ["oklch(15% 0.1892 18.6)", "oklch(26% 0.1892 18.6)", "oklch(38% 0.1892 18.6)", "oklch(49% 0.1892 18.6)", "oklch(61% 0.1892 18.6)", "oklch(72% 0.1892 18.6)", "oklch(84% 0.1892 18.6)", "oklch(95% 0.1892 18.6)"]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Título da página",
+        "purpose": "Identifica a tela e precede sua instrução."
+      },
+      "body": {
+        "displayName": "Texto de interface",
+        "purpose": "Instruções, campos e descrições das etapas."
+      },
+      "badge": {
+        "displayName": "Rótulo de selo",
+        "purpose": "Mantém nível e prazo legíveis em uma linha."
+      }
+    },
+    "shadows": [
+      {
+        "name": "emergencia",
+        "value": "0 3px 8px #8d0e251a",
+        "purpose": "Destaca a ação imediata no formulário P1."
+      },
+      {
+        "name": "destino-atual",
+        "value": "inset 3px 0 #197a70",
+        "purpose": "Marca a seleção na navegação lateral."
+      }
+    ],
+    "motion": [
+      {
+        "name": "cor-botao",
+        "value": "background-color 140ms ease-out",
+        "purpose": "Suaviza a mudança de cor dos controles."
+      },
+      {
+        "name": "pressao",
+        "value": "transform 120ms ease-out",
+        "purpose": "O botão desce um pixel enquanto pressionado."
+      },
+      {
+        "name": "entrada-formulario",
+        "value": "entrar .18s ease-out both",
+        "purpose": "Mostra os formulários de emergência e cadastro regular. A preferência por movimento reduzido encurta a animação."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "margens-compactas",
+        "value": "800px"
+      },
+      {
+        "name": "fila-em-blocos",
+        "value": "740px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ação principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Comanda a próxima ação regular da fila.",
+      "html": "<button type=\"button\" class=\"ds-primary\">Chamar próximo paciente</button>",
+      "css": ".ds-primary { background:var(--navy,#15283f); color:white; font:inherit; min-height:44px; border:1px solid var(--navy,#15283f); border-radius:.5rem; padding:0 .75rem; cursor:pointer; transition:transform 120ms ease-out; } .ds-primary:focus-visible { outline:3px solid #168b9c; outline-offset:3px; } .ds-primary:active { transform:translateY(1px); } @media (prefers-reduced-motion:reduce) { .ds-primary { transition:none; } }"
+    },
+    {
+      "name": "Ação secundária",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Abre o cadastro regular a partir da decisão de entrada.",
+      "html": "<button type=\"button\" class=\"ds-secondary\">Iniciar cadastro regular</button>",
+      "css": ".ds-secondary { min-height:52px; padding:0 17px; font:inherit; font-weight:680; color:var(--navy,#15283f); background:white; border:1px solid var(--line,#dfe6ee); border-radius:.5rem; cursor:pointer; } .ds-secondary:hover { border-color:var(--navy,#15283f); } .ds-secondary:focus-visible { outline:3px solid #168b9c; outline-offset:3px; } .ds-secondary:active { transform:translateY(1px); }"
+    },
+    {
+      "name": "Encaminhamento P1",
+      "kind": "button",
+      "refersTo": "button-emergency",
+      "description": "Confirma o encaminhamento emergencial na recepção.",
+      "html": "<button type=\"button\" class=\"ds-emergency\">Encaminhar emergência agora</button>",
+      "css": ".ds-emergency { width:100%; min-height:54px; padding:0 17px; background:#b71037; color:white; border:1px solid #b71037; border-radius:.5rem; box-shadow:0 3px 8px #8d0e251a; font:680 16px Inter,sans-serif; cursor:pointer; transition:background-color 140ms ease-out,transform 120ms ease-out; } .ds-emergency:hover { background:#930928; border-color:#930928; } .ds-emergency:focus-visible { outline:3px solid #168b9c; outline-offset:3px; } .ds-emergency:active { transform:translateY(1px); } @media (prefers-reduced-motion:reduce) { .ds-emergency { transition:none; } }"
+    },
+    {
+      "name": "Destino atual da navegação",
+      "kind": "nav",
+      "refersTo": "nav-selected",
+      "description": "Identifica a tela aberta pelo fundo menta e pela faixa na borda esquerda.",
+      "html": "<nav aria-label=\"Área de trabalho\"><button type=\"button\" class=\"ds-nav\" aria-current=\"page\">Fila de espera</button></nav>",
+      "css": ".ds-nav { min-height:44px; width:100%; padding:8px 14px; text-align:left; color:#124d51; background:#e7f4f0; border:1px solid #c6dfda; border-radius:9px; box-shadow:inset 3px 0 #197a70; font:560 14px Inter,sans-serif; cursor:pointer; } .ds-nav:hover { background:#edf5f3; } .ds-nav:focus-visible { outline:3px solid #168b9c; outline-offset:3px; } .ds-nav:active { transform:translateY(1px); }"
+    },
+    {
+      "name": "Busca de paciente",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Campo nativo com rótulo visível e cursor petróleo.",
+      "html": "<label class=\"ds-label\">Buscar paciente<input class=\"ds-input\" placeholder=\"Nome ou número de identificação\"></label>",
+      "css": ".ds-label { display:grid; gap:.5rem; color:var(--navy,#15283f); font:14px Inter,sans-serif; } .ds-input { font:400 16px Inter,sans-serif; color:var(--navy,#15283f); caret-color:var(--teal,#167a86); background:white; border:1px solid var(--line,#dfe6ee); border-radius:.5rem; padding:.5rem .75rem; } .ds-input:focus-visible { outline:3px solid #168b9c; outline-offset:3px; }"
+    },
+    {
+      "name": "Prioridade P1",
+      "kind": "chip",
+      "refersTo": "badge-priority",
+      "description": "Apresenta o número da prioridade e o nome que o profissional selecionou.",
+      "html": "<span class=\"ds-priority\">P1 · Emergência</span>",
+      "css": ".ds-priority { display:inline-flex; padding:4px 8px; border-radius:99px; background:#fde7ec; color:#a6072a; font:650 12px Inter,sans-serif; white-space:nowrap; }"
+    },
+    {
+      "name": "Situação do SLA",
+      "kind": "chip",
+      "refersTo": "badge-sla",
+      "description": "Mostra quando a espera se aproxima do prazo de referência.",
+      "html": "<span class=\"ds-sla\">SLA em risco</span>",
+      "css": ".ds-sla { display:inline-flex; padding:4px 8px; border-radius:99px; background:#fff4d8; color:#805200; font:650 12px Inter,sans-serif; white-space:nowrap; }"
+    },
+    {
+      "name": "Indicador da fila",
+      "kind": "card",
+      "refersTo": "card-stat",
+      "description": "Mantém rótulo e contagem juntos sobre uma superfície branca.",
+      "html": "<div class=\"ds-stat\"><span>Na fila</span><strong>3</strong></div>",
+      "css": ".ds-stat { background:white; padding:14px 18px; border:1px solid var(--line,#dfe6ee); border-radius:12px; font:14px Inter,sans-serif; } .ds-stat span { display:flex; align-items:center; gap:8px; color:#445b6b; } .ds-stat span::before { content:''; width:7px; height:7px; border-radius:50%; background:#138374; } .ds-stat strong { display:block; font-size:30px; color:var(--navy,#15283f); letter-spacing:-.04em; font-variant-numeric:tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Posto de triagem",
+    "overview": "A pessoa que demonstra o simulador precisa reconhecer a etapa atual, o paciente e a próxima ação. A navegação lateral mantém essas etapas à vista. No conteúdo, títulos em azul-marinho organizam o trabalho sobre um fundo claro.\n\nNo cadastro, o vermelho identifica o encaminhamento imediato. A fotografia das cinco pulseiras aproxima a legenda do objeto usado para explicar a classificação durante a apresentação.",
+    "keyCharacteristics": [
+      "Navegação lateral com seleção persistente e nomes por extenso.",
+      "Prioridade e situação do prazo legíveis por texto e cor.",
+      "Números de espera, posição e horário fáceis de comparar."
+    ],
+    "rules": [
+      {
+        "name": "Regra da dupla leitura",
+        "section": "colors",
+        "body": "Cada selo de risco traz o nível e seu nome. Cada selo de prazo informa a situação do SLA por escrito."
+      }
+    ],
+    "dos": [
+      "Mantenha o número, o nome e o prazo sobre cada pulseira da legenda.",
+      "Dê ao encaminhamento P1 o botão vermelho e um rótulo de ação explícito."
+    ],
+    "donts": [
+      "Evite depender apenas da cor para indicar a prioridade ou a situação do prazo.",
+      "Evite preencher a fila com ações destinadas à tela de atendimentos."
+    ]
+  }
+}

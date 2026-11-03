@@ -87,3 +87,10 @@ Após receber o sistema e os materiais, o usuário solicitou **manter o reposit�
 - Fontes e imagens são servidas pelo próprio Streamlit. O formulário de conclusão permanece estável enquanto a equipe escreve. A fila mantém seu monitoramento de cinco segundos.
 - Verificação da etapa: 33 testes aprovados (7 fila, 17 serviço/SQL, 8 percursos Streamlit e 1 de conteúdo seguro). A foto também foi servida como JPEG pela instância na porta 8501.
 
+## 03/11/2026 — Etapa 8. Conferência no navegador
+
+- Interface da etapa anterior publicada em `29f080f`. Incluído um percurso reproduzível no Chrome para abrir, recolher e reabrir a lateral, navegar e conferir a conclusão P1 no histórico.
+- A primeira execução revelou que o botão tinha 42 px. Corrigido para 44 px e ajustada a visibilidade do controle de recolher. Guia, roteiro de 24/11 e relatório técnico agora descrevem as seis páginas implementadas.
+- Chrome aprovado em 1440, 390 e 325 px. A navegação por teclado e clique reabriu a lateral. O percurso completo leu no histórico a descrição registrada no atendimento P1.
+- Fontes consultadas para o frontend e movimento: [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), [Motion e acessibilidade](https://motion.dev/docs/react-accessibility). Para imagens e vídeo, consultei [ImageGen](https://github.com/openai/skills/tree/main/skills/.system/imagegen) e [Remotion](https://github.com/remotion-dev/skills). A aplicação usa a fotografia fornecida e transições CSS locais.
+

@@ -11,7 +11,7 @@ O objetivo é conseguir demonstrar o programa e explicar o caminho de uma ação
 | 3 | `sql/schema.sql` e `triagem/banco.py` | Tabelas, PK/FK, restrições, parâmetros, transação, rollback, fechamento de conexão |
 | 4 | `triagem/servico.py` | Validações, estados, coordenação entre objetos, auditoria, métricas |
 | 5 | `triagem/cenarios.py` e `exemplos/demonstracao.py` | Relógio simulado, dados fictícios, reprodução de testes e SQL |
-| 6 | `app.py` e `tests/` | Formulários, Session State, rerun, fragmento, testes de unidade/integração/interface |
+| 6 | `app.py`, `triagem/interface.py` e `tests/` | Formulários, Session State, rerun, fragmento, testes de unidade/integração/interface |
 
 ## Objetos e orientação a objetos
 

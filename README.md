@@ -61,6 +61,8 @@ São 7 testes de domínio/fila, 17 de serviço/SQL, 8 percursos Streamlit AppTes
 
 Sem Streamlit, o núcleo pode ser testado com `python -m unittest tests.test_fila tests.test_servico -v`. Se a pasta temporária do Windows estiver restrita, aponte TEMP/TMP para uma pasta gravável.
 
+Para repetir o teste do menu no navegador e o percurso de emergência até o histórico, veja as [instruções de verificação](docs/evidencias/validacao.md). Ele usa Playwright apenas no ambiente de testes.
+
 ## Estrutura
 
 | Arquivo/pasta | Responsabilidade |

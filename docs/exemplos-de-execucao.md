@@ -8,7 +8,7 @@ Após instalar as dependências, execute:
 .venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Abra o endereço mostrado no terminal. A barra lateral prepara cenários em novas bases fictícias. Na tela Fila e atendimento, o relógio real é monitorado a cada 5 s; no modo demonstração o instante só avança pelos controles ou pelo atalho de atendimento simulado.
+Abra o endereço mostrado no terminal. A barra lateral prepara cenários em novas bases fictícias. Em Fila de espera, o painel acompanha o relógio a cada cinco segundos. Em Demonstração ele avança pelos controles. Para concluir manualmente, abra Atendimentos, confirme a presença, clique em Finalizar atendimento, preencha a descrição e confirme. Em Histórico e SQL, selecione o paciente para ler o texto completo.
 
 ## Demonstração reproduzível sem navegador
 

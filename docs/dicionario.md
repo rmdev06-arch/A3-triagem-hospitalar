@@ -99,7 +99,7 @@ Erros de entrada/transição usam `ValueError`; erros de armazenamento usam exce
 
 `protocolo_exemplo()` cria respostas fictícias. `carregar_cenario(servico, nome)` exige base vazia e relógio simulado. `atender_simulado(servico)` chama, inicia, avança um minuto e finaliza, exclusivamente no relógio simulado.
 
-Em `app.py`: `horario` formata tempo; `rotulo_prioridade` forma rótulo; `acao` trata retorno/erro e atualiza a tela; `novo_demo` prepara base separada; `preparar_servico` escolhe ambiente. `tela_fila`, `tela_cadastro`, `tela_reavaliacao`, `tela_historico` e `tela_estudo` desenham as cinco áreas. `main` configura e encaminha a navegação. Nenhuma regra de seleção depende de clicar numa tela específica: ela reside no serviço/fila.
+Em `app.py`: `horario` formata tempo; `rotulo_prioridade` forma rótulo; `acao` trata retorno/erro e atualiza a tela; `novo_demo` prepara base separada; `preparar_servico` escolhe ambiente. As seis áreas são desenhadas por `tela_cadastro`, `tela_fila`, `tela_atendimentos`, `tela_reavaliacao`, `tela_historico` e `tela_estudo`. O módulo `triagem/interface.py` desenha os indicadores, a legenda de pulseiras e a tabela responsiva. `main` configura e encaminha a navegação. Nenhuma regra de seleção depende de clicar numa tela específica: ela reside no serviço/fila.
 
 ## Estruturas de dados
 

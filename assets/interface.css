@@ -18,7 +18,7 @@ a { text-underline-offset: 3px; }
 [data-testid="stHeader"] { background: var(--canvas); }
 /* O Streamlit coloca o controle de reabrir a lateral dentro da própria barra. */
 header [aria-label="Expand sidebar"], [data-testid="stExpandSidebarButton"] button {
-  min-height: 42px; min-width: 48px; padding-inline: 10px; border-radius: 10px;
+  min-height: 44px; min-width: 48px; padding-inline: 10px; border-radius: 10px;
   background: white; color: var(--navy); border: 1px solid var(--line);
 }
 header [aria-label="Expand sidebar"]::after { content: "Menu"; font-size: 14px; font-weight: 650; margin-inline-start: 6px; }
@@ -104,7 +104,8 @@ button { transition: background-color 120ms ease-out, border-color 120ms ease-ou
 }
 /* O controle nativo continua presente mesmo quando o painel está recolhido. */
 [data-testid="stExpandSidebarButton"], [aria-label="Collapse sidebar"] { min-height: 44px; min-width: 44px; }
-[data-testid="stSidebarCollapseButton"] { opacity: 1; }
+[data-testid="stSidebarCollapseButton"], [data-testid="stSidebarCollapseButton"] button { opacity: 1 !important; visibility: visible !important; }
+[data-testid="stAppDeployButton"] { display: none; }
 [data-testid="stMainBlockContainer"] { max-width: 1370px; padding-top: 4.5rem; }
 .brand { padding: 0 0 22px; }
 .rail-label, .eyebrow { font-size: 11px; letter-spacing: .13em; font-weight: 750; color: #236b70; }

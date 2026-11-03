@@ -2,6 +2,10 @@
 
 ## Ambiente observado
 
+Para repetir a verificação visual, inicie o Streamlit e instale Playwright 1.64.1 no ambiente de testes. No Windows, o script usa o Chrome instalado. Em Linux, execute `python -m playwright install chromium`. Rode `python verificacao/navegador.py` na raiz. O percurso cria uma sessão de demonstração separada na porta 8501 e salva as capturas em `tmp/capturas/`.
+
+Resultado da revisão visual: o Chrome reabriu o menu com teclado e clique em 1440, 390 e 325 px, navegou entre Cadastro e Fila e exibiu todas as pulseiras. A emergência P1 abriu Atendimentos, a descrição em branco foi rejeitada e a descrição confirmada foi lida no Histórico.
+
 - Windows, Python 3.14.7, Streamlit 1.66.1, SQLite da biblioteca padrão.
 - Aplicativo executado localmente em `http://127.0.0.1:8501`.
 - Versões exatas das dependências diretas em `requirements.txt`.
@@ -13,11 +17,12 @@ Comando: `python -m unittest discover -v`.
 | Conjunto | Quantidade | Resultado |
 |---|---|---|
 | `tests/test_fila.py` | 7 | Aprovados |
-| `tests/test_servico.py` | 16 | Aprovados |
-| `tests/test_app.py` | 5 | Aprovados |
-| Total | **28** | **OK** |
+| `tests/test_servico.py` | 17 | Aprovados |
+| `tests/test_app.py` | 8 | Aprovados |
+| `tests/test_interface.py` | 1 | Aprovado |
+| Total | **33** | **OK** |
 
-Execução completa registrada nesta sessão: 28 testes em aproximadamente 6 s. O tempo varia por máquina; não é requisito nem promessa de desempenho.
+Execução completa registrada nesta sessão: 33 testes em aproximadamente 20 s. O tempo varia por máquina; não é requisito nem promessa de desempenho.
 
 Casos de maior impacto: proteção de P2/P3 em risco, cota ativa P5, fronteiras exatas de SLA, dados após reinício, rollback de cadastro/chamada/contador, duas chamadas simultâneas, duas ausências, reavaliação para P1, restauração integral do dump, caracteres especiais nos nomes e 200 pacientes sem IDs duplicados.
 
