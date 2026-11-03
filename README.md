@@ -11,8 +11,10 @@ Python com orientação a objetos e interface **Streamlit**, mitigação ativa d
 ## Desenvolvimento por etapas
 
 - Domínio: `triagem/modelos.py` (classes, SLA e relógio) e `triagem/fila.py` (heap, FIFO e cota de justiça).
+- Persistência: `triagem/banco.py` e `sql/schema.sql`, com estado e auditoria na mesma transação.
+- Operações: `triagem/servico.py`, com cadastro, emergência, chamadas, ausência, reavaliação, atendimento, métricas e exportação SQL.
 - Testes do núcleo, sem dependências externas: `python -m unittest discover -v`.
-- Interface Streamlit e persistência serão adicionadas nas próximas etapas.
+- Interface Streamlit será adicionada na próxima etapa.
 
 ## Objetivo
 Modelar o fluxo de entrada, classificação, espera e atendimento de pacientes, considerando a prioridade definida por profissional habilitado e a ordem de chegada como critério de desempate.

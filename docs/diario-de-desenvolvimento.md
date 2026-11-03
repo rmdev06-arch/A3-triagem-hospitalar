@@ -36,3 +36,13 @@
 - Verificação: `python -m unittest discover -v`, 7 testes do domínio/fila aprovados antes da publicação.
 - Preparado ambiente local com Streamlit 1.66.1; uso de ambiente isolado após falha inicial de criação, sem alterar a instalação global de Python.
 
+## 03/11/2026 — Etapa 3: SQL e ciclo de atendimento
+
+- BancoDados e ServicoTriagem implementados; schema com restrições, índices, chaves estrangeiras e bloqueio de UPDATE/DELETE acidental nos eventos.
+- Estado, contador da cota e log com fotografia da fila antes/depois gravados na mesma transação `BEGIN IMMEDIATE`.
+- Cadastro com os 10 campos do protocolo, emergência rápida P1, chamada, comparecimento/início, uma rechamada após 2 min e ausência definitiva.
+- Monitoramento sem duplicar logs a cada atualização; reavaliação humana registrada; renovação de solicitação após 5 min se necessário. Chegada e prazo já assumido são preservados.
+- Exportação completa SQL restaurável, histórico, estimativa didática e métricas de espera/SLA.
+- Verificação: **23 testes aprovados** (7 domínio + 16 integração), incluindo rollback, concorrência de duas sessões, reinício, restauração SQL e 200 pacientes. Execução em Python 3.14.7.
+- Problema de ambiente: pasta temporária padrão restrita no Windows impediu abrir SQLite nos testes; execução corrigida usando `TEMP`/`TMP` dentro de `tmp/tests` do workspace. Nenhuma regra do sistema precisou ser relaxada.
+
