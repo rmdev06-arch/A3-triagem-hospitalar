@@ -18,3 +18,13 @@
 **Miro:** https://miro.com/app/board/uXjVHkZ_DIw=/
 
 > Este registro é uma reconstrução do planejamento já discutido, não uma alegação de que o código foi implementado.
+
+## 03/11/2026 — Etapa 1: análise do enunciado oficial
+
+- Lidos todos os arquivos do repositório, as issues (nenhuma) e os 225 itens do Miro. Nenhum diagrama foi alterado.
+- PDF oficial recebido e conferido: Streamlit e POO obrigatórios; fairness ativo; SQL executável; UML/dicionário; apresentação 3+7+10 minutos.
+- Definidas escolhas didáticas e pendências em `enunciado-e-decisoes.md`. A cota administrativa complementará os alertas, sem reclassificação clínica automática.
+- Preservado snapshot de leitura do Miro. É representação Canvas Composer com IDs e conectores, **não exportação gráfica fiel**. O quadro continua sendo a fonte visual.
+- Verificação: conferência do PDF de 2 páginas, árvore completa do GitHub e leitura Miro sem omissões (225 itens).
+- Problema encontrado: Git do terminal sem credenciais; publicação será feita pelo conector autenticado, mantendo o pai dos commits e sem reescrever o histórico.
+

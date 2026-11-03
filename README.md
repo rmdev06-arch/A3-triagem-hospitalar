@@ -2,7 +2,11 @@
 
 Projeto acadêmico de Estrutura de Dados, em fase de planejamento, para simular um sistema de triagem hospitalar com fila de prioridade, classificação de risco, monitoramento de tempos de referência (SLA), registro de atendimentos e histórico de eventos.
 
-> **Status:** planejamento e documentação. Ainda não há sistema implementado. Este projeto não deve ser utilizado para decisões clínicas reais.
+> **Status em 03/11/2026:** enunciado oficial analisado; implementação em etapas. Simulador acadêmico, sem uso clínico real. Apresentação: **24/11/2026**.
+
+## Enunciado oficial
+
+Python com orientação a objetos e interface **Streamlit**, mitigação ativa de starvation, auditoria SQL executável, UML e apresentação de 20 minutos. Veja [exigências, decisões e pendências](docs/enunciado-e-decisoes.md). O histórico de planejamento abaixo foi mantido como referência; as decisões atuais estão nesse documento.
 
 ## Objetivo
 Modelar o fluxo de entrada, classificação, espera e atendimento de pacientes, considerando a prioridade definida por profissional habilitado e a ordem de chegada como critério de desempate.
@@ -41,3 +45,4 @@ As decisões de planejamento são registradas em [diário de desenvolvimento](do
 
 ## Colaboração
 Os integrantes e a divisão de responsabilidades serão definidos e registrados após validação do escopo.
+

@@ -23,3 +23,9 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Ferramentas locais e resultados temporários
+.uv-cache/
+tmp/
+data/
+
