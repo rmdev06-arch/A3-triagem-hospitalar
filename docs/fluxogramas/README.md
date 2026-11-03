@@ -32,3 +32,10 @@ Esses valores reproduzem o quadro atual e ainda precisam de validação com o en
 - Registrar alterações significativas em `docs/diario-de-desenvolvimento.md`.
 
 > Nenhuma exportação foi adicionada ainda. O link não garante acesso a quem não tem permissão no Miro.
+
+## Leitura para implementação — 03/11/2026
+
+Foram lidos os 225 itens do quadro, sem alterar os diagramas existentes. O grupo `Fluxograma geral integrado` orientou a implementação. O arquivo `miro-snapshot-2026-11-03.svg` preserva a representação retornada pela ferramenta de leitura (IDs, textos e conexões); **não é uma exportação gráfica fiel**, nem substitui um PDF/PNG exportado pelo Miro. O registro acima continua correto quanto à ausência dessa exportação gráfica.
+
+O UML e o modelo de dados adicionados ao repositório estão em `docs/arquitetura/`; não substituem nem removem os diagramas do quadro.
+

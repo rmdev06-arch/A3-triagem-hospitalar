@@ -57,3 +57,14 @@
 - Corrigido fechamento de conexões SQLite no auxiliar de consulta dos testes; o context manager padrão de sqlite3 confirma transação, mas não fecha a conexão. Os métodos do aplicativo já fechavam com `finally`.
 - Streamlit iniciado em `127.0.0.1:8501`; conferência visual em navegador será registrada na validação final.
 
+## 03/11/2026 — Etapa 5: estudos, modelagem e entrega verificada
+
+- Produzidos relatório técnico, UML completo, arquitetura/modelo SQL, dicionário de classes/métodos/estruturas, algoritmos e custos, guia de estudos, exemplos e roteiro de apresentação 3+7+10 minutos.
+- README consolidado com execução real e matriz de requisitos. Os arquivos iniciais foram preservados em `docs/historico/`, além do histórico GitHub e da entrada original deste diário.
+- Gerado `output/sql/logs.sql` pelo exemplo executável, com dados fictícios e 21 eventos. A sequência 2,3,4,1 e as métricas são as mesmas da interface.
+- Verificação no Chrome: percurso da cota, download real SQL e ausência de erros JavaScript. Download restaurado: integrity_check = ok, 21 eventos.
+- Verificação final: 28 testes aprovados; links atuais da documentação, nomes de classes/métodos no UML e dicionário e integridade do SQL de exemplo conferidos.
+- Adicionado workflow para repetir testes no GitHub. A execução remota depende da disponibilidade/permissões de GitHub Actions; os resultados locais são a evidência já observada.
+- Limitações documentadas: uma vaga regular e P1 separado; O(n²) para previsão completa; sem garantia absoluta sob sobrecarga; sem uso clínico, autenticação ou monitor com painel fechado.
+- Pendências externas: nomes/quantidade real de integrantes, contribuições próprias, validação dos parâmetros com docente e visibilidade pública do repositório. Não foram inventados commits de estudantes ou requisitos clínicos.
+
