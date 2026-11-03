@@ -2,7 +2,7 @@
 
 Projeto acadêmico de Estrutura de Dados, em fase de planejamento, para simular um sistema de triagem hospitalar com fila de prioridade, classificação de risco, monitoramento de tempos de referência (SLA), registro de atendimentos e histórico de eventos.
 
-> **Status em 03/11/2026:** enunciado oficial analisado; implementação em etapas. Simulador acadêmico, sem uso clínico real. Apresentação: **24/11/2026**.
+> **Status em 03/11/2026:** simulador funcional com Streamlit, SQLite e testes automatizados. Materiais finais de estudo em preparação. Simulador acadêmico, sem uso clínico real. Apresentação: **24/11/2026**.
 
 ## Enunciado oficial
 
@@ -14,7 +14,21 @@ Python com orientação a objetos e interface **Streamlit**, mitigação ativa d
 - Persistência: `triagem/banco.py` e `sql/schema.sql`, com estado e auditoria na mesma transação.
 - Operações: `triagem/servico.py`, com cadastro, emergência, chamadas, ausência, reavaliação, atendimento, métricas e exportação SQL.
 - Testes do núcleo, sem dependências externas: `python -m unittest discover -v`.
-- Interface Streamlit será adicionada na próxima etapa.
+- Interface: `app.py`, com fila, cadastro, emergência, reavaliação, histórico e download SQL. Cenários em `triagem/cenarios.py`.
+
+## Executar o Streamlit
+
+Use Python 3.12 ou superior (validado em 3.14.7). No terminal, dentro da pasta do projeto:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Abra o endereço local mostrado no terminal, normalmente `http://localhost:8501`. A interface inicia em **Demonstração**, com dados fictícios e relógio controlado. A opção **Operação local** usa o relógio real e salva em `data/triagem.db`. Os cenários da demonstração ficam em bases separadas; preparar um cenário cria uma nova base.
+
+Para verificar o projeto: `.venv\Scripts\python.exe -m unittest discover -v` (28 testes nesta etapa). Para gerar o exemplo auditado: `.venv\Scripts\python.exe -m exemplos.demonstracao`.
 
 ## Objetivo
 Modelar o fluxo de entrada, classificação, espera e atendimento de pacientes, considerando a prioridade definida por profissional habilitado e a ordem de chegada como critério de desempate.

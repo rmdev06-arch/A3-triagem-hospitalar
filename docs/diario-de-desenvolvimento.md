@@ -46,3 +46,14 @@
 - Verificação: **23 testes aprovados** (7 domínio + 16 integração), incluindo rollback, concorrência de duas sessões, reinício, restauração SQL e 200 pacientes. Execução em Python 3.14.7.
 - Problema de ambiente: pasta temporária padrão restrita no Windows impediu abrir SQLite nos testes; execução corrigida usando `TEMP`/`TMP` dentro de `tmp/tests` do workspace. Nenhuma regra do sistema precisou ser relaxada.
 
+## 03/11/2026 — Etapa 4: interface Streamlit
+
+- Criado `app.py` com navegação de fila/atendimento, cadastro/risco, reavaliação, histórico/SQL e estudo/apresentação.
+- Painel automático a cada 5 s durante sessão aberta, com métricas, alertas e posições previstas. SLA separado da estimativa de espera.
+- Modo demonstração com relógio controlado e bases isoladas; modo local com persistência e relógio real.
+- Cenários reproduzíveis de prioridades, P1, justiça, SLA, ausência e estresse com 200 pacientes; atalho de atendimento simulado somente na demonstração.
+- Adicionado exemplo executável sem navegador e dependência Streamlit fixada em 1.66.1.
+- Verificação: **28 testes aprovados**, incluindo 5 percursos Streamlit AppTest: cadastro até encerramento/exportação, cota ao vivo (IDs 2,3,4,1), ausência/rechamada, reavaliação para P1 e 200 pacientes.
+- Corrigido fechamento de conexões SQLite no auxiliar de consulta dos testes; o context manager padrão de sqlite3 confirma transação, mas não fecha a conexão. Os métodos do aplicativo já fechavam com `finally`.
+- Streamlit iniciado em `127.0.0.1:8501`; conferência visual em navegador será registrada na validação final.
+
