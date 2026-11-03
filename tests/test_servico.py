@@ -56,6 +56,19 @@ class TestServico(unittest.TestCase):
         self.assertEqual(self.servico.obter(regular.id).estado, "CHAMADO")
         self.servico.finalizar(p.id, "Encaminhamento simulado")
 
+    def test_descricao_obrigatoria_e_preservada_na_auditoria(self):
+        p = self.cadastrar()
+        self.servico.chamar_proximo()
+        self.servico.iniciar(p.id)
+        for descricao in ["", "   "]:
+            with self.assertRaises(ValueError):
+                self.servico.finalizar(p.id, descricao)
+        self.assertEqual(self.servico.obter(p.id).estado, "EM_ATENDIMENTO")
+        descricao = "Paciente consultado, atestado e laudo entregues"
+        self.servico.finalizar(p.id, descricao)
+        evento = self.banco.historico(p.id)[-1]
+        self.assertEqual(json.loads(evento["detalhe"])["observacao"], descricao)
+
     def test_disponibilidade_e_vaga_ocupada(self):
         self.cadastrar()
         self.cadastrar()

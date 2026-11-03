@@ -52,12 +52,15 @@ class TestApp(unittest.TestCase):
         self.elemento("text_input", "Principal sintoma ou motivo da procura").set_value("Exemplo fictício")
         self.elemento("checkbox", "Avaliação humana e pulseira de identificação confirmadas").check()
         self.clicar("Cadastrar e inserir na fila")
-        self.navegar("Fila e atendimento")
+        self.navegar("Fila de espera")
         self.clicar("Chamar próximo paciente")
         self.clicar("Compareceu: iniciar atendimento")
-        self.elemento("text_input", "Observação de encerramento").set_value("Concluído no teste")
+        self.elemento("text_area", "Descrição da finalização").set_value("Paciente consultado, atestado e laudo entregues")
         self.clicar("Finalizar atendimento")
         self.assertEqual(self.consultar("SELECT estado FROM pacientes"), [("CONCLUIDO",)])
+        self.assertEqual(self.consultar("SELECT json_extract(detalhe, '$.observacao') FROM eventos "
+                                        "WHERE tipo='FIM_ATENDIMENTO'"),
+                         [("Paciente consultado, atestado e laudo entregues",)])
         self.navegar("Histórico e SQL")
         self.assertEqual(len(self.app.get("download_button")), 1)
         self.assertEqual(self.consultar("SELECT count(*) FROM eventos"), [(4,)])
@@ -72,7 +75,9 @@ class TestApp(unittest.TestCase):
 
     def test_ausencia_rechamada(self):
         self.cenario("Ausência e rechamada")
+        self.navegar("Atendimentos")
         self.clicar("Registrar ausência")
+        self.navegar("Fila de espera")
         self.clicar("Chamar próximo paciente")
         self.assertEqual(self.consultar("SELECT chamadas FROM pacientes"), [(1,)])
         self.clicar("Avançar relógio")
@@ -80,6 +85,16 @@ class TestApp(unittest.TestCase):
         self.clicar("Registrar ausência")
         self.assertEqual(self.consultar("SELECT estado, chamadas, ausencias FROM pacientes"),
                          [("AUSENTE", 2, 2)])
+
+    def test_finalizacao_exige_descricao(self):
+        self.cenario("Prioridades e emergência")
+        self.navegar("Atendimentos")
+        self.clicar("Finalizar atendimento")
+        self.assertGreater(len(self.app.error), 0)
+        self.assertEqual(self.consultar("SELECT estado FROM pacientes WHERE prioridade=1"),
+                         [("EM_ATENDIMENTO",)])
+        self.assertEqual(self.consultar("SELECT count(*) FROM eventos WHERE tipo='FIM_ATENDIMENTO'"),
+                         [(0,)])
 
     def test_alerta_reavaliacao_emergencia(self):
         self.cenario("SLA e reavaliação")

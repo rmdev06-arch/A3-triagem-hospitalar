@@ -2,7 +2,11 @@
 
 Simulador acadêmico em **Python, orientação a objetos, Streamlit e SQLite**. Apresentação em **24/11/2026**.
 
-> Implementação funcional com 28 testes e verificação no navegador. Use dados fictícios; sem uso clínico real.
+> Implementação funcional com 30 testes e verificação no navegador. Use dados fictícios; sem uso clínico real.
+
+## Atualização da interface — 03/11/2026
+
+Fila de espera e Atendimentos agora são páginas separadas. Depois da chamada, a interface leva para a confirmação de presença. Para concluir um atendimento é obrigatório preencher a descrição da finalização; o texto fica salvo na auditoria SQL. O visual está sendo adaptado da referência Base44 fornecida pelo usuário.
 
 ## Executar no Windows
 
@@ -51,7 +55,7 @@ A posição é previsão do instante atual. A estimativa usa pessoas à frente e
 .venv\Scripts\python.exe -m exemplos.demonstracao --saida output/sql/logs.sql
 ```
 
-São 7 testes de domínio/fila, 16 de serviço/SQL e 5 percursos Streamlit AppTest. O exemplo gera ordem 2,3,4,1 e SQL com 21 eventos fictícios. Veja [execução/restauração](docs/exemplos-de-execucao.md) e [evidências](docs/evidencias/validacao.md).
+São 7 testes de domínio/fila, 17 de serviço/SQL e 6 percursos Streamlit AppTest. O exemplo gera ordem 2,3,4,1 e SQL com 21 eventos fictícios. Veja [execução/restauração](docs/exemplos-de-execucao.md) e [evidências](docs/evidencias/validacao.md).
 
 Sem Streamlit, o núcleo pode ser testado com `python -m unittest tests.test_fila tests.test_servico -v`. Se a pasta temporária do Windows estiver restrita, aponte TEMP/TMP para uma pasta gravável.
 

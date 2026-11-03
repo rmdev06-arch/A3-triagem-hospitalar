@@ -72,3 +72,11 @@
 
 Após receber o sistema e os materiais, o usuário solicitou **manter o repositório privado por enquanto**. A configuração foi preservada. A exigência de publicação do enunciado continua como pendência para o grupo resolver antes da entrega; não houve autorização para expor o repositório.
 
+## 03/11/2026 — Etapa 6: fila e atendimentos separados
+
+- A referência visual passou a ser o protótipo Base44 e as capturas fornecidas pelo usuário, após dificuldades de leitura do Figma.
+- Separadas as páginas Fila de espera e Atendimentos; uma chamada bem-sucedida encaminha à página de presença/ausência.
+- Finalização agora pede uma descrição em campo multilinha, com exemplo no placeholder. O texto não é preenchido automaticamente e permanece obrigatório no serviço.
+- Acrescentados testes de descrição vazia (não encerra e não gera evento) e preservação do conteúdo no evento SQL.
+- Resultado: **30 testes aprovados** (7 domínio, 17 serviço/SQL, 6 interface). Repositório privado e diagramas existentes preservados.
+

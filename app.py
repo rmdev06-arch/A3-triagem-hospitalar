@@ -32,13 +32,15 @@ def rotulo_prioridade(valor):
     return f"P{valor} · {nome} · {cor} · SLA {tempo}"
 
 
-def acao(operacao, mensagem):
+def acao(operacao, mensagem, destino=None):
     try:
         resultado = operacao()
         if resultado is None:
             st.info("Não há paciente elegível ou o atendimento está indisponível.")
         else:
             st.session_state["mensagem"] = f"{mensagem} · ID {resultado.id:04d}"
+            if destino:
+                st.session_state["pagina_destino"] = destino
             st.rerun()
     except (ValueError, sqlite3.Error, OSError) as erro:
         st.error(str(erro))
@@ -101,7 +103,19 @@ def tela_fila(servico, modo):
         st.dataframe(alertas, hide_index=True, width="stretch")
     disponivel = st.checkbox("Atendimento regular disponível", value=True)
     if st.button("Chamar próximo paciente", type="primary", disabled=not disponivel):
-        acao(lambda: servico.chamar_proximo(disponivel), "Paciente chamado")
+        acao(lambda: servico.chamar_proximo(disponivel), "Paciente chamado", "Atendimentos")
+
+    if modo == "Demonstração":
+        st.divider()
+        if st.button("Executar um atendimento simulado"):
+            acao(lambda: atender_simulado(servico), "Simulação concluída")
+        st.caption("Atalho didático: chama, confirma presença, avança 1 minuto e conclui. Cada etapa gera seu próprio evento SQL.")
+
+
+@st.fragment(run_every="5s")
+def tela_atendimentos(servico):
+    st.subheader("Atendimentos")
+    st.caption("Confirme chamadas e registre o resultado de cada atendimento.")
 
     pacientes = servico.listar()
     chamados = [p for p in pacientes if p.estado == "CHAMADO"]
@@ -119,14 +133,12 @@ def tela_fila(servico, modo):
         selecionado = st.selectbox("Atendimento a concluir", [p.id for p in ativos],
                                     format_func=lambda id: f"{id:04d} · {servico.obter(id).nome}")
         with st.form("encerramento"):
-            observacao = st.text_input("Observação de encerramento", max_chars=2000)
+            observacao = st.text_area("Descrição da finalização", max_chars=2000,
+                                      placeholder="Ex.: Paciente consultado, atestado e laudo entregues.")
             if st.form_submit_button("Finalizar atendimento"):
                 acao(lambda: servico.finalizar(selecionado, observacao), "Atendimento concluído")
-    if modo == "Demonstração":
-        st.divider()
-        if st.button("Executar um atendimento simulado"):
-            acao(lambda: atender_simulado(servico), "Simulação concluída")
-        st.caption("Atalho didático: chama, confirma presença, avança 1 minuto e conclui. Cada etapa gera seu próprio evento SQL.")
+    if not chamados and not ativos:
+        st.info("Nenhuma chamada pendente ou atendimento em andamento.")
 
 
 def tela_cadastro(servico):
@@ -223,10 +235,15 @@ def main():
     servico, modo = preparar_servico()
     if "mensagem" in st.session_state:
         st.success(st.session_state.pop("mensagem"))
-    tela = st.radio("Navegação", ["Fila e atendimento", "Cadastro e risco", "Reavaliação",
-                                  "Histórico e SQL", "Estudo e apresentação"], horizontal=True)
-    if tela == "Fila e atendimento":
+    if "pagina_destino" in st.session_state:
+        st.session_state["navegacao"] = st.session_state.pop("pagina_destino")
+    tela = st.radio("Navegação", ["Fila de espera", "Atendimentos", "Cadastro e risco", "Reavaliação",
+                                  "Histórico e SQL", "Estudo e apresentação"], horizontal=True,
+                    key="navegacao")
+    if tela == "Fila de espera":
         tela_fila(servico, modo)
+    elif tela == "Atendimentos":
+        tela_atendimentos(servico)
     elif tela == "Cadastro e risco":
         tela_cadastro(servico)
     elif tela == "Reavaliação":
