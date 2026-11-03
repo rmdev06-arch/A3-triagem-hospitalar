@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Ambiente e credenciais
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
