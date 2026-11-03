@@ -28,4 +28,5 @@ Thumbs.db
 .uv-cache/
 tmp/
 data/
+.impeccable/review/
 

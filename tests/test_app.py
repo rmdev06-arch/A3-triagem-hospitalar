@@ -33,8 +33,7 @@ class TestApp(unittest.TestCase):
         self.sem_erros()
 
     def navegar(self, tela):
-        self.elemento("radio", "Navegação").set_value(tela).run()
-        self.sem_erros()
+        self.clicar(tela)
 
     def cenario(self, nome):
         self.elemento("selectbox", "Cenário").set_value(nome).run()
@@ -47,6 +46,7 @@ class TestApp(unittest.TestCase):
 
     def test_cadastro_chamada_inicio_fim_e_exportacao(self):
         self.navegar("Cadastro e risco")
+        self.clicar("Iniciar cadastro regular")
         self.elemento("text_input", "Nome fictício").set_value("Ana fictícia")
         self.elemento("text_input", "Profissional responsável").set_value("Enf. teste")
         self.elemento("text_input", "Principal sintoma ou motivo da procura").set_value("Exemplo fictício")
@@ -55,8 +55,9 @@ class TestApp(unittest.TestCase):
         self.navegar("Fila de espera")
         self.clicar("Chamar próximo paciente")
         self.clicar("Compareceu: iniciar atendimento")
-        self.elemento("text_area", "Descrição da finalização").set_value("Paciente consultado, atestado e laudo entregues")
         self.clicar("Finalizar atendimento")
+        self.elemento("text_area", "Descrição da finalização").set_value("Paciente consultado, atestado e laudo entregues")
+        self.clicar("Confirmar finalização")
         self.assertEqual(self.consultar("SELECT estado FROM pacientes"), [("CONCLUIDO",)])
         self.assertEqual(self.consultar("SELECT json_extract(detalhe, '$.observacao') FROM eventos "
                                         "WHERE tipo='FIM_ATENDIMENTO'"),
@@ -90,6 +91,7 @@ class TestApp(unittest.TestCase):
         self.cenario("Prioridades e emergência")
         self.navegar("Atendimentos")
         self.clicar("Finalizar atendimento")
+        self.clicar("Confirmar finalização")
         self.assertGreater(len(self.app.error), 0)
         self.assertEqual(self.consultar("SELECT estado FROM pacientes WHERE prioridade=1"),
                          [("EM_ATENDIMENTO",)])
@@ -110,9 +112,32 @@ class TestApp(unittest.TestCase):
     def test_estresse_e_navegacao_estudo(self):
         self.cenario("Estresse (200 pacientes)")
         self.assertEqual(self.consultar("SELECT count(*) FROM pacientes"), [(200,)])
-        self.assertEqual(len(self.app.dataframe[0].value), 200)
+        self.assertIn("200 de 200 paciente(s)", str([e.value for e in self.app.caption]))
         self.navegar("Estudo e apresentação")
         self.assertIn("20 minutos", str([e.value for e in self.app.markdown]))
+
+    def test_emergencia_rapida_e_paginas_separadas(self):
+        self.navegar("Cadastro e risco")
+        self.clicar("Sim, emergência imediata")
+        self.elemento("text_input", "Responsável pelo encaminhamento").set_value("Equipe fictícia")
+        self.clicar("Encaminhar emergência agora")
+        self.assertEqual(self.consultar("SELECT prioridade, estado, nome FROM pacientes"),
+                         [(1, "EM_ATENDIMENTO", "Não identificado")])
+        self.assertEqual(self.app.session_state["navegacao"], "Atendimentos")
+        self.assertTrue(any(b.label == "Finalizar atendimento" for b in self.app.button))
+        self.navegar("Fila de espera")
+        self.assertFalse(any(b.label == "Finalizar atendimento" for b in self.app.button))
+
+    def test_cancelar_finalizacao_preserva_atendimento(self):
+        self.cenario("Prioridades e emergência")
+        self.navegar("Atendimentos")
+        self.clicar("Finalizar atendimento")
+        self.elemento("text_area", "Descrição da finalização").set_value("Rascunho não confirmado")
+        self.clicar("Cancelar")
+        self.assertEqual(self.consultar("SELECT estado FROM pacientes WHERE prioridade=1"),
+                         [("EM_ATENDIMENTO",)])
+        self.assertEqual(self.consultar("SELECT count(*) FROM eventos WHERE tipo='FIM_ATENDIMENTO'"),
+                         [(0,)])
 
 
 if __name__ == "__main__":

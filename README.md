@@ -2,11 +2,13 @@
 
 Simulador acadêmico em **Python, orientação a objetos, Streamlit e SQLite**. Apresentação em **24/11/2026**.
 
-> Implementação funcional com 30 testes e verificação no navegador. Use dados fictícios; sem uso clínico real.
+> Simulador acadêmico com 33 testes automatizados. Use somente dados fictícios.
 
 ## Atualização da interface — 03/11/2026
 
-Fila de espera e Atendimentos agora são páginas separadas. Depois da chamada, a interface leva para a confirmação de presença. Para concluir um atendimento é obrigatório preencher a descrição da finalização; o texto fica salvo na auditoria SQL. O visual está sendo adaptado da referência Base44 fornecida pelo usuário.
+A tela inicial é **Cadastro e risco**. O botão vermelho abre a identificação rápida para P1. O cadastro regular abre o protocolo completo. As cinco pulseiras fotografadas identificam as prioridades e os prazos. **Menu** reabre a navegação quando a lateral está fechada.
+
+**Fila de espera** reúne previsão de chamada e alertas. A chamada leva a **Atendimentos**, onde a equipe confirma presença ou ausência. Para concluir, escreva a descrição e confirme. Em **Histórico e SQL**, leia o texto salvo e baixe a auditoria.
 
 ## Executar no Windows
 
@@ -24,7 +26,7 @@ Abra o endereço indicado, normalmente [localhost:8501](http://localhost:8501). 
 
 ## Como demonstrar
 
-1. Escolha **Demonstração**, selecione um cenário e clique **Preparar cenário em nova base**.
+1. Escolha **Demonstração**, abra **Controles da demonstração**, selecione um cenário e clique **Preparar cenário em nova base**.
 2. Navegue por cadastro, fila, reavaliação e histórico.
 3. Em **Justiça sob fluxo P3**, execute quatro atendimentos simulados: ordem **2, 3, 4, 1**, mantendo o paciente 1 em P5.
 4. Em **Histórico e SQL**, baixe `logs.sql`, com schema, dados e auditoria executável.
@@ -55,7 +57,7 @@ A posição é previsão do instante atual. A estimativa usa pessoas à frente e
 .venv\Scripts\python.exe -m exemplos.demonstracao --saida output/sql/logs.sql
 ```
 
-São 7 testes de domínio/fila, 17 de serviço/SQL e 6 percursos Streamlit AppTest. O exemplo gera ordem 2,3,4,1 e SQL com 21 eventos fictícios. Veja [execução/restauração](docs/exemplos-de-execucao.md) e [evidências](docs/evidencias/validacao.md).
+São 7 testes de domínio/fila, 17 de serviço/SQL, 8 percursos Streamlit AppTest e 1 de representação segura de dados na tabela. O exemplo gera ordem 2,3,4,1 e SQL com 21 eventos fictícios. Veja [execução/restauração](docs/exemplos-de-execucao.md) e [evidências](docs/evidencias/validacao.md).
 
 Sem Streamlit, o núcleo pode ser testado com `python -m unittest tests.test_fila tests.test_servico -v`. Se a pasta temporária do Windows estiver restrita, aponte TEMP/TMP para uma pasta gravável.
 
@@ -64,6 +66,7 @@ Sem Streamlit, o núcleo pode ser testado com `python -m unittest tests.test_fil
 | Arquivo/pasta | Responsabilidade |
 |---|---|
 | app.py | Interface Streamlit |
+| triagem/interface.py, assets/, static/ | Componentes visuais, CSS, foto das pulseiras e fonte local |
 | triagem/modelos.py | Paciente, configuração, SLA e relógios |
 | triagem/fila.py | Heap, FIFO e cota de justiça |
 | triagem/banco.py | SQL e transações |

@@ -1,0 +1,153 @@
+:root {
+  --navy: #15283f;
+  --muted: #5f7289;
+  --line: #dfe6ee;
+  --teal: #167a86;
+  --canvas: #f5f7fa;
+  --danger: #c70e36;
+}
+html { scroll-behavior: smooth; }
+body { font-variant-numeric: tabular-nums; }
+::selection { background: #cce9ed; color: #15283f; }
+input, textarea { caret-color: var(--teal); }
+:focus-visible { outline: 3px solid #168b9c !important; outline-offset: 3px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #becbd6; border-radius: 6px; }
+a { text-underline-offset: 3px; }
+[data-testid="stAppViewContainer"] { background: var(--canvas); }
+[data-testid="stHeader"] { background: var(--canvas); }
+/* O Streamlit coloca o controle de reabrir a lateral dentro da própria barra. */
+header [aria-label="Expand sidebar"], [data-testid="stExpandSidebarButton"] button {
+  min-height: 42px; min-width: 48px; padding-inline: 10px; border-radius: 10px;
+  background: white; color: var(--navy); border: 1px solid var(--line);
+}
+header [aria-label="Expand sidebar"]::after { content: "Menu"; font-size: 14px; font-weight: 650; margin-inline-start: 6px; }
+[data-testid="stMainBlockContainer"] { max-width: 1520px; padding: 2.7rem 3rem 3rem; }
+[data-testid="stVerticalBlock"] { gap: 1rem; }
+[data-testid="stSidebar"] { background: #fff; border-right: 1px solid var(--line); }
+[data-testid="stSidebarContent"] { padding-top: .5rem; }
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .7rem; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 12px 0 28px; }
+.brand-mark { width: 40px; height: 40px; display: grid; place-items: center; color: white; background: var(--navy); border-radius: 11px; flex: 0 0 40px; }
+.brand-mark svg { width: 24px; height: 24px; }
+.brand strong { display: block; color: var(--navy); font-size: 16px; letter-spacing: -.3px; }
+.brand small { color: var(--muted); font-size: 12px; }
+.st-key-menu [role="radiogroup"] { gap: 5px; }
+.st-key-menu [role="radio"] > div:first-child { display: none; }
+.st-key-menu [data-baseweb="radio"] { margin: 0; padding: 11px 13px; border: 1px solid transparent; border-radius: 10px; width: 100%; }
+.st-key-menu [data-baseweb="radio"]:has(input:checked) { background: #eef4f6; border-color: #dbe5ea; color: #0f6570; }
+.st-key-menu [data-baseweb="radio"]:hover { background: #f5f7fa; }
+.st-key-menu p { font-size: 14px; font-weight: 550; }
+.sidebar-foot { margin-top: 22px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); border-bottom: 1px solid var(--line); padding: 0 0 18px; margin-bottom: 7px; font-size: 12px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #00a479; display: inline-block; margin-right: 7px; }
+.topbar time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.page-heading { padding: 7px 0 6px; }
+.page-heading h1 { margin: 0 0 7px; color: var(--navy); font-size: clamp(25px,2.4vw,34px); font-weight: 700; letter-spacing: -.8px; line-height: 1.2; }
+.page-heading p { margin: 0; max-width: 76ch; font-size: 14px; color: var(--muted); line-height: 1.7; }
+[data-testid="stMetric"] { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 17px 19px; }
+[data-testid="stMetricLabel"] { color: var(--muted); font-size: 12px; }
+[data-testid="stMetricValue"] { color: var(--navy); font-size: 27px; font-weight: 650; }
+[data-testid="stVerticalBlockBorderWrapper"] > div { border-color: var(--line); }
+.st-key-fila_card, .st-key-cadastro_regular, .st-key-protocolo, .st-key-classificacao,
+.st-key-legenda, .st-key-reavaliacao_form, .st-key-historico_card,
+.st-key-encerramento, .st-key-em_atendimento, .st-key-chamadas,
+.st-key-estudos, .st-key-resumo_paciente { background: white; border-radius: 14px; }
+.st-key-emergencia { border: 1px solid #ef9caf; border-radius: 14px; background: #fff0f3; padding: 22px; }
+.st-key-emergencia h3 { color: #ae0b30; font-size: 21px; }
+.st-key-emergencia [data-testid="stForm"] { border: 0; padding: 0; }
+.st-key-emergencia button[kind="primaryFormSubmit"] { background: #c70e36; border-color: #c70e36; color: #fff; min-height: 52px; width: 100%; font-size: 16px; font-weight: 700; }
+.st-key-emergencia button[kind="primaryFormSubmit"]:hover { background: #a8072b; border-color: #a8072b; }
+.emergency-tag { display: inline-flex; align-items: center; gap: 8px; color: #9f0b2c; font-weight: 700; font-size: 13px; }
+.badge { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 99px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.badge.p1 { background: #fde7ec; color: #a6072a; }
+.badge.p2 { background: #fff0e2; color: #9a4305; }
+.badge.p3 { background: #fff4cf; color: #775800; }
+.badge.p4 { background: #e3f2ea; color: #17623e; }
+.badge.p5 { background: #e7ecfc; color: #284d9c; }
+.badge.excedido { background: #fff0f3; color: #b10c32; }
+.badge.em_risco { background: #fff4d8; color: #805200; }
+.badge.no_prazo { background: #e8f7f0; color: #176747; }
+.patient-line { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.patient-line h3 { margin: 0; font-size: 18px; color: var(--navy); }
+.patient-meta { color: var(--muted); font-size: 12px; margin-top: 7px; line-height: 1.7; }
+.section-title { color: var(--navy); font-size: 16px; font-weight: 650; margin: 0 0 5px; }
+.support-copy { color: var(--muted); font-size: 13px; line-height: 1.65; }
+.table-scroll { overflow: auto; max-height: 600px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.queue-table { border-collapse: collapse; width: 100%; min-width: 800px; }
+.queue-table th { background: #fafbfd; color: #52657c; font-size: 11px; font-weight: 650; letter-spacing: .5px; text-align: left; padding: 15px 16px; white-space: nowrap; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1; }
+.queue-table td { padding: 17px 16px; color: var(--navy); font-size: 13px; border-bottom: 1px solid #edf0f5; vertical-align: middle; }
+.queue-table tr:last-child td { border-bottom: 0; }
+.queue-table tr:hover td { background: #fafcfd; }
+.queue-table td small { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; max-width: 35ch; line-height: 1.5; }
+.pulseira { position: relative; height: 52px; display: flex; align-items: center; background-image: var(--foto-pulseiras); background-size: 100% 500%; background-repeat: no-repeat; margin: 3px 0; padding-left: 18%; padding-right: 5%; }
+.pulseira span { background: rgba(255,255,255,.88); border-radius: 4px; padding: 5px 7px; display: flex; gap: 8px; align-items: center; width: 100%; color: #14253d; font-size: 12px; }
+.pulseira b { font-size: 12px; }
+.pulseira em { font-style: normal; margin-left: auto; font-size: 11px; white-space: nowrap; }
+.pulseira.p1 { background-position: center 4%; }
+.pulseira.p2 { background-position: center 27%; }
+.pulseira.p3 { background-position: center 50.5%; }
+.pulseira.p4 { background-position: center 73.5%; }
+.pulseira.p5 { background-position: center 96.5%; }
+.empty-state { padding: 35px 20px; text-align: center; color: var(--muted); }
+.empty-state strong { display: block; font-size: 18px; color: var(--navy); margin-bottom: 8px; }
+.footer { border-top: 1px solid var(--line); padding-top: 15px; margin-top: 25px; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+button { transition: background-color 120ms ease-out, border-color 120ms ease-out; }
+[data-testid="stForm"] { border-radius: 12px; }
+[data-testid="stForm"] h3, h3 { font-size: 18px; }
+@media (max-width: 800px) {
+  [data-testid="stMainBlockContainer"] { padding: 3rem 1rem 2rem; }
+  .topbar { flex-wrap: wrap; }
+  .topbar time { font-size: 11px; }
+  .st-key-emergencia { padding: 16px; }
+  .footer { flex-direction: column; }
+}
+/* O controle nativo continua presente mesmo quando o painel está recolhido. */
+[data-testid="stExpandSidebarButton"], [aria-label="Collapse sidebar"] { min-height: 44px; min-width: 44px; }
+[data-testid="stSidebarCollapseButton"] { opacity: 1; }
+[data-testid="stMainBlockContainer"] { max-width: 1370px; padding-top: 4.5rem; }
+.brand { padding: 0 0 22px; }
+.rail-label, .eyebrow { font-size: 11px; letter-spacing: .13em; font-weight: 750; color: #236b70; }
+.rail-label { padding: 0 12px 8px; color: #526778; }
+.st-key-menu [data-testid="stVerticalBlock"], .st-key-menu { gap: .25rem; }
+.st-key-menu button { justify-content: flex-start; border: 1px solid transparent; border-radius: 9px; min-height: 44px; padding: 8px 14px; text-align: left; color: #425969; }
+.st-key-menu button p { font-size: 14px; font-weight: 560; }
+.st-key-menu button[kind="primary"] { color: #124d51; border-color: #c6dfda; background: #e7f4f0; box-shadow: inset 3px 0 #197a70; }
+.st-key-menu button:hover { color: #124d51; background: #edf5f3; }
+.topbar { font-size: 13px; padding-bottom: 15px; }
+.page-heading { padding: 14px 0 10px; }
+.page-heading h1 { font-size: clamp(30px,3.1vw,43px); margin: 7px 0; letter-spacing: -.045em; }
+.page-heading p { font-size: 16px; max-width: 70ch; color: #455e70; }
+.st-key-decisao, .st-key-legenda, [data-testid="stForm"] { background: white; border-radius: 14px; }
+.st-key-decisao, .st-key-legenda { border-color: #d8e3e8; padding: clamp(16px,2vw,28px); }
+.st-key-escolha_p1 button, .st-key-emergencia button[kind="primaryFormSubmit"] { min-height: 54px; background: #b71037; color: white; border-color: #b71037; box-shadow: 0 3px 8px #8d0e251a; }
+.st-key-escolha_p1 button:hover, .st-key-emergencia button[kind="primaryFormSubmit"]:hover { background: #930928; color: white; border-color: #930928; }
+.st-key-decisao button { justify-content: flex-start; padding-inline: 17px; min-height: 52px; }
+.st-key-decisao button p, .st-key-emergencia button p { font-weight: 680; }
+.pulseira { background-image: url("app/static/pulseiras.jpg"); height: 46px; }
+.pulseira span { color: #172b38; background: rgba(255,255,255,.89); }
+.stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.stat { border: 1px solid var(--line); border-radius: 12px; background: white; padding: 14px 18px; }
+.stat span { display: flex; gap: 8px; align-items: center; color: #445b6b; font-size: 14px; }
+.stat span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #284d63; flex: 0 0 7px; }
+.stat.teal span::before { background: #138374; } .stat.amber span::before { background: #a56c13; } .stat.red span::before { background: #bc2345; }
+.stat strong { display: block; font-size: 30px; letter-spacing: -.04em; color: var(--navy); }
+.empty-state { padding: 24px 12px; }
+button:focus-visible { outline: 3px solid #197a80; outline-offset: 3px; }
+.stButton button, .stFormSubmitButton button { transition: background-color 140ms ease-out, transform 120ms ease-out; min-height: 44px; }
+.stButton button:active:not(:disabled), .stFormSubmitButton button:active:not(:disabled) { transform: translateY(1px); }
+.st-key-emergencia, .st-key-cadastro_regular { animation: entrar .18s ease-out both; }
+@keyframes entrar { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 740px) {
+  [data-testid="stMainBlockContainer"] { padding: 4.25rem 1rem 2rem; }
+  .page-heading { padding: 4px 0; } .page-heading p { font-size: 15px; }
+  .stats { gap: 5px; } .stat { padding: 9px 7px; } .stat span { gap: 4px; font-size: 12px; } .stat strong { font-size: 24px; }
+  .table-scroll { max-height: none; } .queue-table { min-width: 0; }
+  .queue-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .queue-table tbody, .queue-table tr { display: grid; }
+  .queue-table tr { grid-template-columns: 1fr 1fr; padding: 10px; border-bottom: 1px solid var(--line); gap: 4px; }
+  .queue-table td { border: 0; padding: 3px; }
+  .queue-table td:nth-child(2) { grid-column: 1/-1; grid-row: 1; overflow-wrap: anywhere; }
+  .queue-table td:first-child::before { content: "Posição "; } .queue-table td:nth-child(4)::before { content: "Entrada "; } .queue-table td:nth-child(5)::before { content: "Espera "; } .queue-table td:last-child::before { content: "Previsão "; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }

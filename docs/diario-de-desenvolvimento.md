@@ -80,3 +80,10 @@ Após receber o sistema e os materiais, o usuário solicitou **manter o reposit�
 - Acrescentados testes de descrição vazia (não encerra e não gera evento) e preservação do conteúdo no evento SQL.
 - Resultado: **30 testes aprovados** (7 domínio, 17 serviço/SQL, 6 interface). Repositório privado e diagramas existentes preservados.
 
+## 03/11/2026 — Etapa 7. Cadastro, navegação e apresentação visual
+
+- Etapa anterior publicada em `b3c7958`. Cadastro passa a abrir com uma decisão entre emergência P1 e fluxo regular. O painel mostra a fotografia original das cinco pulseiras junto a seus prazos.
+- O estilo antigo ocultava a barra que continha o botão de reabrir a lateral. Restaurei o controle nativo e o rótulo “Menu”. Botões de navegação usam ícones, foco visível e texto. O painel da fila adapta a tabela para celular.
+- Fontes e imagens são servidas pelo próprio Streamlit. O formulário de conclusão permanece estável enquanto a equipe escreve. A fila mantém seu monitoramento de cinco segundos.
+- Verificação da etapa: 33 testes aprovados (7 fila, 17 serviço/SQL, 8 percursos Streamlit e 1 de conteúdo seguro). A foto também foi servida como JPEG pela instância na porta 8501.
+
