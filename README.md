@@ -8,6 +8,12 @@ Projeto acadêmico de Estrutura de Dados, em fase de planejamento, para simular 
 
 Python com orientação a objetos e interface **Streamlit**, mitigação ativa de starvation, auditoria SQL executável, UML e apresentação de 20 minutos. Veja [exigências, decisões e pendências](docs/enunciado-e-decisoes.md). O histórico de planejamento abaixo foi mantido como referência; as decisões atuais estão nesse documento.
 
+## Desenvolvimento por etapas
+
+- Domínio: `triagem/modelos.py` (classes, SLA e relógio) e `triagem/fila.py` (heap, FIFO e cota de justiça).
+- Testes do núcleo, sem dependências externas: `python -m unittest discover -v`.
+- Interface Streamlit e persistência serão adicionadas nas próximas etapas.
+
 ## Objetivo
 Modelar o fluxo de entrada, classificação, espera e atendimento de pacientes, considerando a prioridade definida por profissional habilitado e a ordem de chegada como critério de desempate.
 

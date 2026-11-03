@@ -28,3 +28,11 @@
 - Verificação: conferência do PDF de 2 páginas, árvore completa do GitHub e leitura Miro sem omissões (225 itens).
 - Problema encontrado: Git do terminal sem credenciais; publicação será feita pelo conector autenticado, mantendo o pai dos commits e sem reescrever o histórico.
 
+## 03/11/2026 — Etapa 2: domínio e fila de prioridade
+
+- Criadas as classes Paciente, Configuracao, Relogio, RelogioSimulado e FilaPrioridade.
+- Heap com chave prioridade/chegada/ID, fotografia da ordem prevista e cota administrativa após 3 chamadas regulares. P1/P2 e P3 em risco protegidos.
+- Espera congelada no início do atendimento; fronteiras de SLA e validação de parâmetros cobertas.
+- Verificação: `python -m unittest discover -v`, 7 testes do domínio/fila aprovados antes da publicação.
+- Preparado ambiente local com Streamlit 1.66.1; uso de ambiente isolado após falha inicial de criação, sem alterar a instalação global de Python.
+
