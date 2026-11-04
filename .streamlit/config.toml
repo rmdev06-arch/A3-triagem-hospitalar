@@ -3,6 +3,8 @@ primaryColor = "#15283f"
 backgroundColor = "#f5f7fa"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#15283f"
+showWidgetBorder = true
+borderColor = "#7c8d9b"
 font = "Inter, sans-serif"
 baseFontSize = 16
 

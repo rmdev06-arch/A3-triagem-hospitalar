@@ -101,3 +101,7 @@ Após receber o sistema e os materiais, o usuário solicitou **manter o reposit�
 - Repetido `verificacao/navegador.py` no Chrome. A lateral fechou e reabriu por clique e teclado em 1440, 390 e 325 px. O percurso P1 bloqueou descrição vazia, concluiu com texto preenchido e encontrou a descrição no histórico. Capturas em `tmp/capturas/`.
 - GitHub Actions aprovado para `362843c`. [Execução observada](https://github.com/rmdev06-arch/A3-triagem-hospitalar/actions/runs/41711836453).
 - As pendências acadêmicas continuam registradas em `docs/enunciado-e-decisoes.md`. O repositório permanece privado por decisão do usuário.
+
+## 04/11/2026 — Bordas dos campos de cadastro
+
+No formulário branco, as caixas de entrada se confundiam com o fundo. Habilitada a borda nativa dos campos no tema do Streamlit com a cor `#7c8d9b`. No Chrome, nome, idade e sintoma exibiram borda sólida de 1 px antes do clique. O nome aceitou digitação e ganhou borda mais escura ao receber foco.
