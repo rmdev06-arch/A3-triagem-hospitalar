@@ -94,3 +94,10 @@ Após receber o sistema e os materiais, o usuário solicitou **manter o reposit�
 - Chrome aprovado em 1440, 390 e 325 px. A navegação por teclado e clique reabriu a lateral. O percurso completo leu no histórico a descrição registrada no atendimento P1.
 - Fontes consultadas para o frontend e movimento: [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), [Motion e acessibilidade](https://motion.dev/docs/react-accessibility). Para imagens e vídeo, consultei [ImageGen](https://github.com/openai/skills/tree/main/skills/.system/imagegen) e [Remotion](https://github.com/remotion-dev/skills). A aplicação usa a fotografia fornecida e transições CSS locais.
 
+## 04/11/2026 — Etapa 9. Sincronização e validação da entrega
+
+- Confirmada a publicação das etapas de atendimento (`b3c7958`), visual (`29f080f`) e verificação/documentação (`362843c`). Os arquivos remotos foram comparados aos locais antes de alinhar o histórico Git. Configurado o acompanhamento de `origin/main`.
+- Reiniciado o Streamlit em `localhost:8501`. A suíte passou novamente, com 33 testes em aproximadamente 16 segundos.
+- Repetido `verificacao/navegador.py` no Chrome. A lateral fechou e reabriu por clique e teclado em 1440, 390 e 325 px. O percurso P1 bloqueou descrição vazia, concluiu com texto preenchido e encontrou a descrição no histórico. Capturas em `tmp/capturas/`.
+- GitHub Actions aprovado para `362843c`. [Execução observada](https://github.com/rmdev06-arch/A3-triagem-hospitalar/actions/runs/41711836453).
+- As pendências acadêmicas continuam registradas em `docs/enunciado-e-decisoes.md`. O repositório permanece privado por decisão do usuário.

@@ -1,5 +1,9 @@
 # Evidências da validação — 03/11/2026
 
+## Revalidação em 04/11/2026
+
+Os 33 testes passaram novamente em aproximadamente 16 segundos. O Streamlit foi reiniciado e o percurso `verificacao/navegador.py` passou em 1440, 390 e 325 px. O Chrome conferiu a reabertura da lateral, navegação, pulseiras, rejeição de descrição vazia e descrição salva no histórico. A revisão `362843c` também foi aprovada no [GitHub Actions](https://github.com/rmdev06-arch/A3-triagem-hospitalar/actions/runs/41711836453).
+
 ## Ambiente observado
 
 Para repetir a verificação visual, inicie o Streamlit e instale Playwright 1.64.1 no ambiente de testes. No Windows, o script usa o Chrome instalado. Em Linux, execute `python -m playwright install chromium`. Rode `python verificacao/navegador.py` na raiz. O percurso cria uma sessão de demonstração separada na porta 8501 e salva as capturas em `tmp/capturas/`.
