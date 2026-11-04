@@ -37,8 +37,9 @@ def horario(instante):
 
 def rotulo_prioridade(valor):
     nome, cor, minutos = PRIORIDADES[valor]
+    marcador = {"Vermelho": "🔴", "Laranja": "🟠", "Amarelo": "🟡", "Verde": "🟢", "Azul": "🔵"}[cor]
     tempo = "imediato" if minutos == 0 else f"{minutos} min"
-    return f"P{valor} · {nome} · {cor} · SLA {tempo}"
+    return f"{marcador} P{valor} · {nome} · {cor} · SLA {tempo}"
 
 
 def ir_para(pagina):

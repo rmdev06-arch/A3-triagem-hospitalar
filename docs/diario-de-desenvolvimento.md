@@ -105,3 +105,7 @@ Após receber o sistema e os materiais, o usuário solicitou **manter o reposit�
 ## 04/11/2026 — Bordas dos campos de cadastro
 
 No formulário branco, as caixas de entrada se confundiam com o fundo. Habilitada a borda nativa dos campos no tema do Streamlit com a cor `#7c8d9b`. No Chrome, nome, idade e sintoma exibiram borda sólida de 1 px antes do clique. O nome aceitou digitação e ganhou borda mais escura ao receber foco.
+
+## Marcadores de cor na classificação
+
+O cadastro e a reavaliação usam o mesmo rótulo com marcador na cor da pulseira, código, nome e prazo. No Chrome, foram verificadas as quatro opções do cadastro regular e a permanência do marcador verde após selecionar P4. Os 33 testes passaram.
