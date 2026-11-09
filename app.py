@@ -77,7 +77,8 @@ def preparar_servico():
     modo = st.radio("Ambiente", ["Demonstração", "Operação local"], horizontal=False)
     if modo == "Demonstração":
         if "demo_token" not in st.session_state:
-            novo_demo("Vazia")
+            cenario_inicial = "Prioridades e emergência" if st.query_params.get("demonstracao") == "proposta" else "Vazia"
+            novo_demo(cenario_inicial)
         with st.expander("Controles da demonstração", expanded=False):
             cenario = st.selectbox("Cenário", CENARIOS)
             if st.button("Preparar cenário em nova base", width="stretch"):
@@ -354,7 +355,8 @@ def tela_estudo():
     titulo("Estudo e apresentação", "Materiais do projeto e roteiro de demonstração para 24/11/2026.")
     st.markdown("**20 minutos:** problema (3 min), demonstração (7 min), arguição individual (10 min).")
     st.markdown("[Fluxograma no Miro](https://miro.com/app/board/uXjVHkZ_DIw=/) · [Repositório no GitHub](https://github.com/rmdev06-arch/A3-triagem-hospitalar)")
-    for rotulo, arquivo in [("Roteiro da apresentação", "roteiro-apresentacao.md"),
+    for rotulo, arquivo in [("Proposta ao professor · 10/11", "demonstracao-proposta.md"),
+                             ("Roteiro da apresentação", "roteiro-apresentacao.md"),
                              ("Guia de estudos", "guia-de-estudos.md"),
                              ("Algoritmos e complexidade", "algoritmos.md")]:
         caminho = RAIZ / "docs" / arquivo
@@ -368,7 +370,8 @@ def main():
     aplicar_estilo()
     if "pagina_destino" in st.session_state:
         st.session_state["navegacao"] = st.session_state.pop("pagina_destino")
-    st.session_state.setdefault("navegacao", "Cadastro e risco")
+    pagina_inicial = "Fila de espera" if st.query_params.get("demonstracao") == "proposta" else "Cadastro e risco"
+    st.session_state.setdefault("navegacao", pagina_inicial)
     with st.sidebar:
         marca()
         with st.container(key="menu"):

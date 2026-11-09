@@ -109,3 +109,10 @@ No formulário branco, as caixas de entrada se confundiam com o fundo. Habilitad
 ## Marcadores de cor na classificação
 
 O cadastro e a reavaliação usam o mesmo rótulo com marcador na cor da pulseira, código, nome e prazo. No Chrome, foram verificadas as quatro opções do cadastro regular e a permanência do marcador verde após selecionar P4. Os 33 testes passaram.
+
+## 09/11/2026 — Preparação da proposta para 10/11
+
+- Organizado roteiro curto, com sequência sugerida de cinco minutos, fala de abertura, cenários adicionais e perguntas para validar com o professor. Disponível também em Estudo e apresentação. A apresentação final segue agendada para 24/11.
+- Criado link local com `?demonstracao=proposta` para iniciar uma nova sessão na fila, com seis pacientes fictícios do cenário existente Prioridades e emergência. A base permanece a mesma durante a navegação.
+- Incluído `Iniciar-demonstracao.cmd` para iniciar o Streamlit no Windows. O link local exige que o aplicativo esteja rodando no computador utilizado.
+- Verificação com 34 testes aprovados. No Chrome, ensaiados o link, os cinco pacientes aguardando, a chamada de P2, confirmação de presença, conclusão descritiva, histórico e leitura do roteiro.

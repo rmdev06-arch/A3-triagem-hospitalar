@@ -139,6 +139,23 @@ class TestApp(unittest.TestCase):
         self.assertEqual(self.consultar("SELECT count(*) FROM eventos WHERE tipo='FIM_ATENDIMENTO'"),
                          [(0,)])
 
+    def test_link_proposta_prepara_cenario_sem_reiniciar_ao_navegar(self):
+        self.app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"),
+                                    default_timeout=30)
+        self.app.query_params["demonstracao"] = "proposta"
+        self.app.run()
+        self.sem_erros()
+        token = self.app.session_state["demo_token"]
+        self.assertEqual(self.app.session_state["navegacao"], "Fila de espera")
+        self.assertEqual(self.consultar("SELECT count(*) FROM pacientes"), [(6,)])
+        self.assertEqual(self.consultar("SELECT prioridade, estado FROM pacientes WHERE prioridade=1"),
+                         [(1, "EM_ATENDIMENTO")])
+        self.clicar("Chamar próximo paciente")
+        self.assertEqual(self.app.session_state["demo_token"], token)
+        self.assertEqual(self.consultar("SELECT prioridade FROM pacientes WHERE estado='CHAMADO'"), [(2,)])
+        self.navegar("Estudo e apresentação")
+        self.assertIn("Proposta ao professor", str([e.label for e in self.app.expander]))
+
 
 if __name__ == "__main__":
     unittest.main()

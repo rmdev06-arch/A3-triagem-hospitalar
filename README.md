@@ -2,7 +2,7 @@
 
 Simulador acadêmico em **Python, orientação a objetos, Streamlit e SQLite**. Apresentação em **24/11/2026**.
 
-> Simulador acadêmico com 33 testes automatizados. Use somente dados fictícios.
+> Simulador acadêmico com 34 testes automatizados. Use somente dados fictícios.
 
 ## Atualização da interface — 03/11/2026
 
@@ -25,6 +25,8 @@ python -m venv .venv
 Abra o endereço indicado, normalmente [localhost:8501](http://localhost:8501). Não é preciso ativar o ambiente com esses caminhos. Se necessário, substitua `python` por `py` na criação do ambiente. No Linux/macOS, use `.venv/bin/python` no lugar de `.venv\Scripts\python.exe`.
 
 ## Como demonstrar
+
+Para a proposta de **terça-feira, 10/11**, use o [roteiro curto](docs/demonstracao-proposta.md) e o [link com cenário preparado](http://localhost:8501/?demonstracao=proposta). Se o aplicativo estiver desligado, abra `Iniciar-demonstracao.cmd`. O link funciona no computador que está executando o Streamlit. Uma nova sessão prepara seis pacientes fictícios e abre a fila.
 
 1. Escolha **Demonstração**, abra **Controles da demonstração**, selecione um cenário e clique **Preparar cenário em nova base**.
 2. Navegue por cadastro, fila, reavaliação e histórico.
@@ -57,7 +59,7 @@ A posição é previsão do instante atual. A estimativa usa pessoas à frente e
 .venv\Scripts\python.exe -m exemplos.demonstracao --saida output/sql/logs.sql
 ```
 
-São 7 testes de domínio/fila, 17 de serviço/SQL, 8 percursos Streamlit AppTest e 1 de representação segura de dados na tabela. O exemplo gera ordem 2,3,4,1 e SQL com 21 eventos fictícios. Veja [execução/restauração](docs/exemplos-de-execucao.md) e [evidências](docs/evidencias/validacao.md).
+São 7 testes de domínio/fila, 17 de serviço/SQL, 9 percursos Streamlit AppTest e 1 de representação segura de dados na tabela. O exemplo gera ordem 2,3,4,1 e SQL com 21 eventos fictícios. Veja [execução/restauração](docs/exemplos-de-execucao.md) e [evidências](docs/evidencias/validacao.md).
 
 Sem Streamlit, o núcleo pode ser testado com `python -m unittest tests.test_fila tests.test_servico -v`. Se a pasta temporária do Windows estiver restrita, aponte TEMP/TMP para uma pasta gravável.
 

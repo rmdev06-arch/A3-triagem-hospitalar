@@ -1,5 +1,9 @@
 # Evidências da validação — 03/11/2026
 
+## Proposta de 10/11, verificada em 09/11/2026
+
+O link `?demonstracao=proposta` abre uma nova sessão com seis pacientes fictícios. O teste adicional confirmou que navegar e chamar o próximo paciente preserva a mesma base. No Chrome, foram conferidos cinco pacientes na fila, P2 na primeira posição, chamada, presença, conclusão com descrição, leitura no histórico e abertura do roteiro curto.
+
 ## Revalidação em 04/11/2026
 
 Os 33 testes passaram novamente em aproximadamente 16 segundos. O Streamlit foi reiniciado e o percurso `verificacao/navegador.py` passou em 1440, 390 e 325 px. O Chrome conferiu a reabertura da lateral, navegação, pulseiras, rejeição de descrição vazia e descrição salva no histórico. A revisão `362843c` também foi aprovada no [GitHub Actions](https://github.com/rmdev06-arch/A3-triagem-hospitalar/actions/runs/41711836453).
@@ -22,11 +26,11 @@ Comando: `python -m unittest discover -v`.
 |---|---|---|
 | `tests/test_fila.py` | 7 | Aprovados |
 | `tests/test_servico.py` | 17 | Aprovados |
-| `tests/test_app.py` | 8 | Aprovados |
+| `tests/test_app.py` | 9 | Aprovados |
 | `tests/test_interface.py` | 1 | Aprovado |
-| Total | **33** | **OK** |
+| Total | **34** | **OK** |
 
-Execução completa registrada nesta sessão: 33 testes em aproximadamente 20 s. O tempo varia por máquina; não é requisito nem promessa de desempenho.
+Execução em 09/11/2026 com 34 testes aprovados em aproximadamente 11 segundos. O tempo varia por máquina; não é requisito nem promessa de desempenho.
 
 Casos de maior impacto: proteção de P2/P3 em risco, cota ativa P5, fronteiras exatas de SLA, dados após reinício, rollback de cadastro/chamada/contador, duas chamadas simultâneas, duas ausências, reavaliação para P1, restauração integral do dump, caracteres especiais nos nomes e 200 pacientes sem IDs duplicados.
 
