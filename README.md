@@ -2,7 +2,7 @@
 
 Simulador acadêmico em **Python, orientação a objetos, Streamlit e SQLite**. Apresentação em **24/11/2026**.
 
-> Simulador acadêmico com 34 testes automatizados. Use somente dados fictícios.
+> Simulador acadêmico com 36 testes automatizados. Use somente dados fictícios.
 
 ## Atualização da interface — 03/11/2026
 
@@ -26,6 +26,8 @@ Abra o endereço indicado, normalmente [localhost:8501](http://localhost:8501). 
 
 ## Como demonstrar
 
+O aplicativo de apresentação tem cinco telas operacionais. Os roteiros e as explicações ficam no aplicativo de estudos do grupo, executado separadamente.
+
 Para a proposta de **terça-feira, 10/11**, use o [roteiro curto](docs/demonstracao-proposta.md) e o [link com cenário preparado](http://localhost:8501/?demonstracao=proposta). Se o aplicativo estiver desligado, abra `Iniciar-demonstracao.cmd`. O link funciona no computador que está executando o Streamlit. Uma nova sessão prepara seis pacientes fictícios e abre a fila.
 
 1. Escolha **Demonstração**, abra **Controles da demonstração**, selecione um cenário e clique **Preparar cenário em nova base**.
@@ -34,6 +36,12 @@ Para a proposta de **terça-feira, 10/11**, use o [roteiro curto](docs/demonstra
 4. Em **Histórico e SQL**, baixe `logs.sql`, com schema, dados e auditoria executável.
 
 O [roteiro](docs/roteiro-apresentacao.md) orienta os 20 minutos (3+7+10). **Operação local** usa relógio real e `data/triagem.db`. Demonstrações usam bases separadas e relógio controlado; preparar outro cenário não apaga as bases anteriores. Após perder a sessão, prepare novamente o cenário.
+
+## Estudos do grupo
+
+Abra `Iniciar-estudos.cmd` e acesse [localhost:8502](http://localhost:8502/). Também pode executar `python -m streamlit run estudar.py --server.port 8502`. O aplicativo lê os materiais de `docs/`. Durante a apresentação, use a aplicação operacional na porta 8501.
+
+Comece pela [defesa oral e explicação do código](docs/defesa-oral.md), com arquitetura, tecnologias, POO, heap, cota, SLA, SQL, testes, limitações e perguntas de treino. Depois use o guia por módulo e ensaie o roteiro.
 
 ## Funcionalidades
 
@@ -59,7 +67,7 @@ A posição é previsão do instante atual. A estimativa usa pessoas à frente e
 .venv\Scripts\python.exe -m exemplos.demonstracao --saida output/sql/logs.sql
 ```
 
-São 7 testes de domínio/fila, 17 de serviço/SQL, 9 percursos Streamlit AppTest e 1 de representação segura de dados na tabela. O exemplo gera ordem 2,3,4,1 e SQL com 21 eventos fictícios. Veja [execução/restauração](docs/exemplos-de-execucao.md) e [evidências](docs/evidencias/validacao.md).
+São 7 testes de domínio/fila, 17 de serviço/SQL, 10 percursos Streamlit AppTest, 1 de representação segura de dados na tabela e 1 de abertura dos materiais de estudo. O exemplo gera ordem 2,3,4,1 e SQL com 21 eventos fictícios. Veja [execução/restauração](docs/exemplos-de-execucao.md) e [evidências](docs/evidencias/validacao.md).
 
 Sem Streamlit, o núcleo pode ser testado com `python -m unittest tests.test_fila tests.test_servico -v`. Se a pasta temporária do Windows estiver restrita, aponte TEMP/TMP para uma pasta gravável.
 

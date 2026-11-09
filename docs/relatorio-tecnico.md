@@ -80,7 +80,7 @@ Posição e estimativa são fotografias, sujeitas a novas chegadas e reavaliaç�
 
 ## 8. Validação realizada
 
-A suíte atual tem 34 testes aprovados. São 7 de domínio/fila, 17 de serviço/SQL, 9 percursos Streamlit AppTest e 1 de exibição segura da tabela. Eles cobrem fronteiras de SLA, FIFO, justiça e proteções, transições, ausência, reavaliação, emergência, concorrência, rollback, reinício, SQL restaurável e 200 pacientes.
+A suíte atual tem 36 testes aprovados. São 7 de domínio/fila, 17 de serviço/SQL, 10 percursos Streamlit AppTest, 1 de exibição segura da tabela e 1 de abertura dos materiais de estudo. Eles cobrem fronteiras de SLA, FIFO, justiça e proteções, transições, ausência, reavaliação, emergência, concorrência, rollback, reinício, SQL restaurável e 200 pacientes.
 
 Também foi executado o aplicativo no Chrome: carregamento, quatro atendimentos pela cota e download do arquivo SQL. O download foi restaurado com integridade `ok` e 21 eventos. O cenário produziu a ordem `2, 3, 4, 1`, com o paciente 1 mantendo P5. A espera média foi 46,5 min e o cumprimento de SLA foi 75%; o P5 já estava no limite ao início da demonstração, mostrando um atraso real em vez de esconder a violação.
 

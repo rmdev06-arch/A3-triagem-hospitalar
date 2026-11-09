@@ -1,5 +1,9 @@
 # Evidências da validação — 03/11/2026
 
+## Separação dos estudos em 09/11/2026
+
+A aplicação principal contém cinco telas operacionais. O material do grupo abre em `estudar.py`, na porta 8502. Os testes cobrem a navegação de uma sessão antiga, a ausência do botão de estudos na apresentação e a leitura de todos os documentos no aplicativo separado.
+
 ## Proposta de 10/11, verificada em 09/11/2026
 
 O link `?demonstracao=proposta` abre uma nova sessão com seis pacientes fictícios. O teste adicional confirmou que navegar e chamar o próximo paciente preserva a mesma base. No Chrome, foram conferidos cinco pacientes na fila, P2 na primeira posição, chamada, presença, conclusão com descrição, leitura no histórico e abertura do roteiro curto.
@@ -26,11 +30,12 @@ Comando: `python -m unittest discover -v`.
 |---|---|---|
 | `tests/test_fila.py` | 7 | Aprovados |
 | `tests/test_servico.py` | 17 | Aprovados |
-| `tests/test_app.py` | 9 | Aprovados |
+| `tests/test_app.py` | 10 | Aprovados |
 | `tests/test_interface.py` | 1 | Aprovado |
-| Total | **34** | **OK** |
+| `tests/test_estudos.py` | 1 | Aprovado |
+| Total | **36** | **OK** |
 
-Execução em 09/11/2026 com 34 testes aprovados em aproximadamente 11 segundos. O tempo varia por máquina; não é requisito nem promessa de desempenho.
+Execução em 09/11/2026 com 36 testes aprovados em aproximadamente 22 segundos. O tempo varia por máquina; não é requisito nem promessa de desempenho.
 
 Casos de maior impacto: proteção de P2/P3 em risco, cota ativa P5, fronteiras exatas de SLA, dados após reinício, rollback de cadastro/chamada/contador, duas chamadas simultâneas, duas ausências, reavaliação para P1, restauração integral do dump, caracteres especiais nos nomes e 200 pacientes sem IDs duplicados.
 

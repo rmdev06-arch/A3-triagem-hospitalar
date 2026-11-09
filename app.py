@@ -24,7 +24,7 @@ from triagem.servico import ServicoTriagem
 RAIZ = Path(__file__).resolve().parent
 PASTA_DADOS = Path(os.environ.get("A3_DATA_DIR", str(RAIZ / "data")))
 PAGINAS = ["Cadastro e risco", "Fila de espera", "Atendimentos", "Reavaliação",
-           "Histórico e SQL", "Estudo e apresentação"]
+           "Histórico e SQL"]
 ESTADOS = {"AGUARDANDO": "Aguardando", "CHAMADO": "Chamado",
            "EM_ATENDIMENTO": "Em atendimento", "CONCLUIDO": "Concluído", "AUSENTE": "Ausente"}
 
@@ -156,7 +156,7 @@ def tela_fila(servico, modo):
         with st.expander("Atalho de apresentação"):
             if st.button("Executar um atendimento simulado", icon=":material/play_arrow:"):
                 acao(lambda: atender_simulado(servico), "Simulação concluída")
-            st.caption("Chama, confirma presença, avança um minuto fictício e conclui. As quatro ações ficam registradas no SQL.")
+            st.caption("Executa um atendimento fictício completo de um minuto.")
 
 
 def tela_atendimentos(servico):
@@ -351,20 +351,6 @@ def tela_historico(servico):
     st.caption("Exportação da base selecionada, com schema, pacientes, controle e eventos. Restaure em banco vazio.")
 
 
-def tela_estudo():
-    titulo("Estudo e apresentação", "Materiais do projeto e roteiro de demonstração para 24/11/2026.")
-    st.markdown("**20 minutos:** problema (3 min), demonstração (7 min), arguição individual (10 min).")
-    st.markdown("[Fluxograma no Miro](https://miro.com/app/board/uXjVHkZ_DIw=/) · [Repositório no GitHub](https://github.com/rmdev06-arch/A3-triagem-hospitalar)")
-    for rotulo, arquivo in [("Proposta ao professor · 10/11", "demonstracao-proposta.md"),
-                             ("Roteiro da apresentação", "roteiro-apresentacao.md"),
-                             ("Guia de estudos", "guia-de-estudos.md"),
-                             ("Algoritmos e complexidade", "algoritmos.md")]:
-        caminho = RAIZ / "docs" / arquivo
-        if caminho.exists():
-            with st.expander(rotulo):
-                st.markdown(caminho.read_text(encoding="utf-8"))
-
-
 def main():
     st.set_page_config(page_title="A3 · Triagem hospitalar", page_icon=":material/ecg_heart:", layout="wide")
     aplicar_estilo()
@@ -372,12 +358,14 @@ def main():
         st.session_state["navegacao"] = st.session_state.pop("pagina_destino")
     pagina_inicial = "Fila de espera" if st.query_params.get("demonstracao") == "proposta" else "Cadastro e risco"
     st.session_state.setdefault("navegacao", pagina_inicial)
+    if st.session_state["navegacao"] not in PAGINAS:
+        st.session_state["navegacao"] = pagina_inicial
     with st.sidebar:
         marca()
         with st.container(key="menu"):
             tela = st.session_state["navegacao"]
             st.html('<div class="rail-label">ÁREA DE TRABALHO</div>')
-            icones = ["person_add", "format_list_numbered", "medical_services", "monitor_heart", "history", "school"]
+            icones = ["person_add", "format_list_numbered", "medical_services", "monitor_heart", "history"]
             for pagina, icone in zip(PAGINAS, icones):
                 if st.button(pagina, key=f"menu_{icone}", icon=f":material/{icone}:", width="stretch",
                              type="primary" if tela == pagina else "tertiary"):
@@ -398,8 +386,6 @@ def main():
         tela_reavaliacao(servico)
     elif tela == "Histórico e SQL":
         tela_historico(servico)
-    else:
-        tela_estudo()
     st.html('<div class="footer"><span>A3 · Triagem Hospitalar</span><span>Simulador acadêmico · Sem uso clínico real</span></div>')
 
 

@@ -1,5 +1,7 @@
 # Guia de estudos dos módulos
 
+O material completo de preparação está em [Defesa oral — como explicar o projeto](defesa-oral.md). Abra `Iniciar-estudos.cmd` para consultar os documentos em `http://localhost:8502/`, separadamente do aplicativo de apresentação.
+
 O objetivo é conseguir demonstrar o programa e explicar o caminho de uma ação até o SQL. Leiam o código e executem os cenários; decorar este texto não substitui compreender a implementação.
 
 ## Sequência recomendada

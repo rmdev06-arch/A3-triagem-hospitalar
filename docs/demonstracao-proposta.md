@@ -4,6 +4,8 @@ A entrega final está prevista para 24/11/2026. Este encontro apresenta a propos
 
 ## Preparar a demonstração
 
+Os roteiros ficam no aplicativo de estudos, em `http://localhost:8502/`, iniciado por `Iniciar-estudos.cmd`. Ao mostrar o sistema ao professor, apresente a aba da porta 8501.
+
 1. No computador do projeto, abra `Iniciar-demonstracao.cmd` se o aplicativo estiver desligado.
 2. Abra [a proposta no Streamlit](http://localhost:8501/?demonstracao=proposta). Uma nova sessão prepara seis pacientes fictícios, com cinco na fila e um P1 em atendimento imediato.
 3. Se quiser começar de novo na mesma sessão, abra **Controles da demonstração**, escolha **Prioridades e emergência** e clique em **Preparar cenário em nova base**.

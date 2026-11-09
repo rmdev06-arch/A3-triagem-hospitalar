@@ -23,7 +23,7 @@ def marca():
 def titulo(texto, descricao):
     etapas = {"Cadastro e risco": "01 / RECEPÇÃO", "Fila de espera": "02 / FILA",
               "Atendimentos": "03 / ASSISTÊNCIA", "Reavaliação": "04 / REAVALIAÇÃO",
-              "Histórico": "05 / AUDITORIA", "Estudo e apresentação": "06 / MATERIAL DA A3"}
+              "Histórico": "05 / AUDITORIA"}
     st.html(f'<div class="page-heading"><div class="eyebrow">{etapas[texto]}</div>'
             f'<h1>{escape(texto)}</h1><p>{escape(descricao)}</p></div>')
 

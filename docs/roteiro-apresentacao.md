@@ -4,6 +4,8 @@ O enunciado reserva **20 minutos por grupo: 3 de problema, 7 de demonstração e
 
 ## Antes da apresentação
 
+Consulte os materiais em `Iniciar-estudos.cmd` / porta 8502. Para a apresentação, mostre a aplicação operacional na porta 8501.
+
 1. Instalar dependências e executar a suíte de testes com antecedência.
 2. Abrir `python -m streamlit run app.py` e o endereço local no navegador.
 3. Confirmar ambiente **Demonstração**, sem dados reais de pacientes.

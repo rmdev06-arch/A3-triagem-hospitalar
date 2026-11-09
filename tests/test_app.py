@@ -109,12 +109,10 @@ class TestApp(unittest.TestCase):
         self.assertEqual(self.consultar("SELECT prioridade, estado FROM pacientes"),
                          [(1, "EM_ATENDIMENTO")])
 
-    def test_estresse_e_navegacao_estudo(self):
+    def test_estresse_200_pacientes(self):
         self.cenario("Estresse (200 pacientes)")
         self.assertEqual(self.consultar("SELECT count(*) FROM pacientes"), [(200,)])
         self.assertIn("200 de 200 paciente(s)", str([e.value for e in self.app.caption]))
-        self.navegar("Estudo e apresentação")
-        self.assertIn("20 minutos", str([e.value for e in self.app.markdown]))
 
     def test_emergencia_rapida_e_paginas_separadas(self):
         self.navegar("Cadastro e risco")
@@ -153,8 +151,16 @@ class TestApp(unittest.TestCase):
         self.clicar("Chamar próximo paciente")
         self.assertEqual(self.app.session_state["demo_token"], token)
         self.assertEqual(self.consultar("SELECT prioridade FROM pacientes WHERE estado='CHAMADO'"), [(2,)])
-        self.navegar("Estudo e apresentação")
-        self.assertIn("Proposta ao professor", str([e.label for e in self.app.expander]))
+        self.assertFalse(any(b.label == "Estudo e apresentação" for b in self.app.button))
+
+    def test_sessao_antiga_redireciona_estudos_para_cadastro(self):
+        token = self.app.session_state["demo_token"]
+        self.app.session_state["navegacao"] = "Estudo e apresentação"
+        self.app.run()
+        self.sem_erros()
+        self.assertEqual(self.app.session_state["navegacao"], "Cadastro e risco")
+        self.assertEqual(self.app.session_state["demo_token"], token)
+        self.assertFalse(any(b.label == "Estudo e apresentação" for b in self.app.button))
 
 
 if __name__ == "__main__":

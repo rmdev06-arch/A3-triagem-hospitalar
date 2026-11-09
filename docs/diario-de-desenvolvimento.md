@@ -116,3 +116,10 @@ O cadastro e a reavaliação usam o mesmo rótulo com marcador na cor da pulseir
 - Criado link local com `?demonstracao=proposta` para iniciar uma nova sessão na fila, com seis pacientes fictícios do cenário existente Prioridades e emergência. A base permanece a mesma durante a navegação.
 - Incluído `Iniciar-demonstracao.cmd` para iniciar o Streamlit no Windows. O link local exige que o aplicativo esteja rodando no computador utilizado.
 - Verificação com 34 testes aprovados. No Chrome, ensaiados o link, os cinco pacientes aguardando, a chamada de P2, confirmação de presença, conclusão descritiva, histórico e leitura do roteiro.
+
+## 09/11/2026 — Estudos separados da apresentação
+
+- Atendendo à revisão do usuário, removida a página Estudo e apresentação do aplicativo principal. As cinco telas operacionais ficam em 8501. Materiais, roteiros e explicações passam para estudar.py em 8502, com inicializador próprio.
+- Criado docs/defesa-oral.md a partir da leitura do código e das decisões documentadas. Inclui tecnologias, arquitetura, POO, percursos até o SQL, exemplos de heap/cota/SLA, limites, perguntas e ensaio.
+- Sessões que estavam na antiga página de estudos são encaminhadas para a página inicial, preservando a demonstração.
+- Os 36 testes passaram, incluindo leitura de todos os materiais e proteção da navegação após a remoção da página.
