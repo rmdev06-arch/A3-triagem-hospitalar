@@ -123,3 +123,9 @@ O cadastro e a reavaliação usam o mesmo rótulo com marcador na cor da pulseir
 - Criado docs/defesa-oral.md a partir da leitura do código e das decisões documentadas. Inclui tecnologias, arquitetura, POO, percursos até o SQL, exemplos de heap/cota/SLA, limites, perguntas e ensaio.
 - Sessões que estavam na antiga página de estudos são encaminhadas para a página inicial, preservando a demonstração.
 - Os 36 testes passaram, incluindo leitura de todos os materiais e proteção da navegação após a remoção da página.
+
+## 09/11/2026 — Pacote para distribuição ao grupo
+
+- Criado `ENTREGAR-AO-GRUPO.md`, com caminhos para acesso pelo GitHub privado, leitura recomendada, instalação e abertura dos dois ambientes Streamlit.
+- Gerado o pacote local `A3-Triagem-Hospitalar-Grupo-2026-11-09.zip`, contendo código, documentação, fluxogramas, exemplo SQL e scripts de abertura. Ambientes virtuais, bancos locais, arquivos temporários e dados de sessão foram excluídos.
+- Validada a presença do README, guia de defesa oral, fluxograma PNG, SQL auditado e aplicação principal no ZIP. A suíte executou 36 testes aprovados antes da entrega.

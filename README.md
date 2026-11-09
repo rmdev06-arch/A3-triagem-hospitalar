@@ -43,6 +43,10 @@ Abra `Iniciar-estudos.cmd` e acesse [localhost:8502](http://localhost:8502/). Ta
 
 Comece pela [defesa oral e explicação do código](docs/defesa-oral.md), com arquitetura, tecnologias, POO, heap, cota, SLA, SQL, testes, limitações e perguntas de treino. Depois use o guia por módulo e ensaie o roteiro.
 
+## Compartilhar com o grupo
+
+Leia [ENTREGAR-AO-GRUPO.md](ENTREGAR-AO-GRUPO.md). O arquivo `A3-Triagem-Hospitalar-Grupo-2026-11-09.zip`, gerado localmente, reúne o projeto e os materiais para envio direto ao grupo. No GitHub privado, cada colega precisa receber e aceitar um convite de colaborador.
+
 ## Funcionalidades
 
 - ID por passagem, pulseira registrada, protocolo de segurança e classificação humana P1–P5.
