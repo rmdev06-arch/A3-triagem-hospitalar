@@ -30,3 +30,14 @@ tmp/
 data/
 .impeccable/review/
 
+
+# Privacidade e artefatos locais
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.log
+backups/
+backup/
+.vercel/
+.openai/

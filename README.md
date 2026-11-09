@@ -102,9 +102,13 @@ O planejamento original está em `docs/historico/` e nos commits anteriores. O s
 
 ## Pendências do grupo
 
-Preencher nomes e responsabilidades, validar política/tempos com o professor, produzir contribuições próprias e ensaiar a arguição. O enunciado exige GitHub público; o repositório estava privado na consulta inicial de 03/11. Revisar o conteúdo e ajustar a visibilidade antes da entrega. Não foram inventadas autorias ou contribuições dos integrantes.
+Preencher nomes e responsabilidades, validar política/tempos com o professor, produzir contribuições próprias e ensaiar a arguição. O enunciado acadêmico menciona publicação; a decisão atual do responsável é manter o repositório PRIVADO. Não alterar a visibilidade nem divulgar fontes, dados ou screenshots sem autorização explícita. Não foram inventadas autorias ou contribuições dos integrantes.
 
 ## Limites
 
 Sem autenticação, diagnóstico automático, integração hospitalar ou monitor permanente com painel fechado. Uma vaga regular, P1 separado e previsão completa O(n²). A auditoria protege contra alterações acidentais; o administrador do arquivo pode modificá-lo. Escolhas didáticas e limites estão no relatório.
 
+
+## Revisão privada do portfólio - 09/11/2026
+
+Veja [case técnico e validação](docs/portfolio/README.md), [contribuições](docs/portfolio/CONTRIBUICOES.md) e [segurança](docs/portfolio/SEGURANCA.md). As apresentações expurgadas ficam sujeitas à aprovação antes de publicação. A verificação por padrões não garante ausência de segredos.
