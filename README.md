@@ -13,7 +13,7 @@ python -m venv .venv
 ```
 
 Com o ambiente preparado, também é possível abrir `Iniciar-demonstracao.cmd`.
-Acesse http://localhost:8501/. Para iniciar o cenário da proposta, use http://localhost:8501/?demonstracao=proposta.
+Acesse http://localhost:8501/. O aplicativo usa somente operação local, com relógio real e registros persistidos em `data/triagem.db`.
 
 ## Estrutura e principais arquivos
 

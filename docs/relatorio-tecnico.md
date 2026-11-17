@@ -74,7 +74,7 @@ O botão de exportação gera um dump SQL consistente e completo, com schema e d
 
 O Streamlit apresenta cinco áreas: cadastro e risco, fila de espera, atendimentos, reavaliação e histórico/SQL. O painel usa um fragmento que atualiza a cada cinco segundos enquanto a sessão está aberta. A aplicação não possui monitor de segundo plano quando não há painel ativo.
 
-O modo demonstração usa bases separadas por sessão e relógio controlado. Preparar outro cenário cria uma nova base; os dados anteriores não são apagados. O relógio simulado existe na sessão: após perder essa sessão, a demonstração deve ser preparada novamente. A operação local usa relógio real e `data/triagem.db`.
+O aplicativo usa exclusivamente operação local, com relógio real e persistência em `data/triagem.db`. Os cenários e o relógio simulado permanecem disponíveis para testes, sem controles de demonstração na interface.
 
 Posição e estimativa são fotografias, sujeitas a novas chegadas e reavaliações. A estimativa multiplica as pessoas à frente pela média de duração dos atendimentos regulares concluídos; antes de haver amostra, usa dez minutos didáticos. Uma vaga ocupada acrescenta uma duração estimada inteira. O SLA é apresentado separadamente.
 

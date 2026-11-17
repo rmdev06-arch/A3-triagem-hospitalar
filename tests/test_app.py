@@ -9,6 +9,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
+from triagem.banco import BancoDados
+from triagem.cenarios import carregar_cenario
+from triagem.modelos import RelogioSimulado
+from triagem.servico import ServicoTriagem
 
 
 class TestApp(unittest.TestCase):
@@ -18,6 +22,10 @@ class TestApp(unittest.TestCase):
         self.ambiente = patch.dict(os.environ, {"A3_DATA_DIR": self.temporario.name})
         self.ambiente.start()
         self.addCleanup(self.ambiente.stop)
+        self.relogio = RelogioSimulado()
+        relogio_patch = patch("triagem.modelos.Relogio.agora", side_effect=self.relogio.agora)
+        relogio_patch.start()
+        self.addCleanup(relogio_patch.stop)
         self.app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"),
                                     default_timeout=30).run()
         self.sem_erros()
@@ -36,11 +44,12 @@ class TestApp(unittest.TestCase):
         self.clicar(tela)
 
     def cenario(self, nome):
-        self.elemento("selectbox", "Cenário").set_value(nome).run()
-        self.clicar("Preparar cenário em nova base")
+        servico = ServicoTriagem(BancoDados(Path(self.temporario.name) / "triagem.db"), self.relogio)
+        carregar_cenario(servico, nome)
+        self.navegar("Fila de espera")
 
     def consultar(self, sql):
-        caminho = Path(self.temporario.name) / f"demo-{self.app.session_state['demo_token']}.db"
+        caminho = Path(self.temporario.name) / "triagem.db"
         with closing(sqlite3.connect(caminho)) as conexao:
             return conexao.execute(sql).fetchall()
 
@@ -69,7 +78,12 @@ class TestApp(unittest.TestCase):
     def test_justica_ao_vivo(self):
         self.cenario("Justiça sob fluxo P3")
         for _ in range(4):
-            self.clicar("Executar um atendimento simulado")
+            self.clicar("Chamar próximo paciente")
+            self.clicar("Compareceu: iniciar atendimento")
+            self.clicar("Finalizar atendimento")
+            self.elemento("text_area", "Descrição da finalização").set_value("Consulta fictícia concluída")
+            self.clicar("Confirmar finalização")
+            self.navegar("Fila de espera")
         ordem = self.consultar("SELECT paciente_id FROM eventos WHERE tipo='CHAMADA' ORDER BY id")
         self.assertEqual(ordem, [(2,), (3,), (4,), (1,)])
         self.assertEqual(self.consultar("SELECT prioridade FROM pacientes WHERE id=1"), [(5,)])
@@ -81,7 +95,8 @@ class TestApp(unittest.TestCase):
         self.navegar("Fila de espera")
         self.clicar("Chamar próximo paciente")
         self.assertEqual(self.consultar("SELECT chamadas FROM pacientes"), [(1,)])
-        self.clicar("Avançar relógio")
+        self.relogio.avancar(2)
+        self.app.run()
         self.clicar("Chamar próximo paciente")
         self.clicar("Registrar ausência")
         self.assertEqual(self.consultar("SELECT estado, chamadas, ausencias FROM pacientes"),
@@ -137,29 +152,24 @@ class TestApp(unittest.TestCase):
         self.assertEqual(self.consultar("SELECT count(*) FROM eventos WHERE tipo='FIM_ATENDIMENTO'"),
                          [(0,)])
 
-    def test_link_proposta_prepara_cenario_sem_reiniciar_ao_navegar(self):
-        self.app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"),
-                                    default_timeout=30)
-        self.app.query_params["demonstracao"] = "proposta"
-        self.app.run()
-        self.sem_erros()
-        token = self.app.session_state["demo_token"]
-        self.assertEqual(self.app.session_state["navegacao"], "Fila de espera")
+    def test_link_antigo_nao_ativa_demonstracao(self):
+        self.cenario("Prioridades e emergência")
+        nova = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=30)
+        nova.query_params["demonstracao"] = "proposta"
+        nova.run()
+        self.assertEqual(len(nova.exception), 0)
         self.assertEqual(self.consultar("SELECT count(*) FROM pacientes"), [(6,)])
-        self.assertEqual(self.consultar("SELECT prioridade, estado FROM pacientes WHERE prioridade=1"),
-                         [(1, "EM_ATENDIMENTO")])
-        self.clicar("Chamar próximo paciente")
-        self.assertEqual(self.app.session_state["demo_token"], token)
-        self.assertEqual(self.consultar("SELECT prioridade FROM pacientes WHERE estado='CHAMADO'"), [(2,)])
-        self.assertFalse(any(b.label == "Estudo e apresentação" for b in self.app.button))
+        self.assertEqual(nova.session_state["navegacao"], "Cadastro e risco")
+        self.assertFalse(any(r.label == "Ambiente" for r in nova.radio))
+        self.assertFalse(any(s.label == "Cenário" for s in nova.selectbox))
+        self.assertFalse(any("demonstração" in e.label.lower() for e in nova.expander))
+        self.assertNotIn("demo_token", nova.session_state)
 
     def test_sessao_antiga_redireciona_estudos_para_cadastro(self):
-        token = self.app.session_state["demo_token"]
         self.app.session_state["navegacao"] = "Estudo e apresentação"
         self.app.run()
         self.sem_erros()
         self.assertEqual(self.app.session_state["navegacao"], "Cadastro e risco")
-        self.assertEqual(self.app.session_state["demo_token"], token)
         self.assertFalse(any(b.label == "Estudo e apresentação" for b in self.app.button))
 
 

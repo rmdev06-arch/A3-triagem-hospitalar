@@ -3,7 +3,6 @@
 import json
 import os
 import sqlite3
-import uuid
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -12,12 +11,11 @@ from zoneinfo import ZoneInfo
 import streamlit as st
 
 from triagem.banco import BancoDados
-from triagem.cenarios import CENARIOS, atender_simulado, carregar_cenario
 from triagem.interface import (
     aplicar_estilo, indicadores, legenda_prioridades, marca, prioridade as selo_prioridade,
     sla as selo_sla, tabela_fila, titulo, vazio,
 )
-from triagem.modelos import PERGUNTAS, PRIORIDADES, Relogio, RelogioSimulado
+from triagem.modelos import PERGUNTAS, PRIORIDADES, Relogio
 from triagem.servico import ServicoTriagem
 
 
@@ -63,42 +61,9 @@ def acao(operacao, mensagem, destino=None):
         st.error(str(erro))
 
 
-def novo_demo(cenario):
-    token = uuid.uuid4().hex
-    relogio = RelogioSimulado()
-    servico = ServicoTriagem(BancoDados(PASTA_DADOS / f"demo-{token}.db"), relogio)
-    carregar_cenario(servico, cenario)
-    st.session_state["demo_token"] = token
-    st.session_state["relogio_demo"] = relogio
-    st.session_state.pop("finalizando", None)
-
-
 def preparar_servico():
-    modo = st.radio("Ambiente", ["Demonstração", "Operação local"], horizontal=False)
-    if modo == "Demonstração":
-        if "demo_token" not in st.session_state:
-            cenario_inicial = "Prioridades e emergência" if st.query_params.get("demonstracao") == "proposta" else "Vazia"
-            novo_demo(cenario_inicial)
-        with st.expander("Controles da demonstração", expanded=False):
-            cenario = st.selectbox("Cenário", CENARIOS)
-            if st.button("Preparar cenário em nova base", width="stretch"):
-                novo_demo(cenario)
-                st.session_state["mensagem"] = f"Cenário preparado: {cenario}"
-                ir_para("Fila de espera")
-            minutos = st.number_input("Avançar (min)", min_value=0.0, max_value=240.0,
-                                       value=2.0, step=1.0)
-            if st.button("Avançar relógio", width="stretch", icon=":material/schedule:"):
-                st.session_state["relogio_demo"].avancar(minutos)
-                st.rerun()
-            st.caption("O relógio controlado avança somente pelos comandos de simulação.")
-        banco = BancoDados(PASTA_DADOS / f"demo-{st.session_state['demo_token']}.db")
-        relogio = st.session_state["relogio_demo"]
-    else:
-        banco = BancoDados(PASTA_DADOS / "triagem.db")
-        relogio = Relogio()
-        st.caption("Relógio real. Os registros locais permanecem após reiniciar.")
-    st.html('<div class="sidebar-foot">Somente dados fictícios.<br>As demonstrações ficam separadas da base local.</div>')
-    return ServicoTriagem(banco, relogio), modo
+    banco = BancoDados(PASTA_DADOS / "triagem.db")
+    return ServicoTriagem(banco, Relogio()), "Operação local"
 
 
 def cartao_paciente(p, agora, extra=""):
@@ -108,7 +73,7 @@ def cartao_paciente(p, agora, extra=""):
 
 
 @st.fragment(run_every="5s")
-def tela_fila(servico, modo):
+def tela_fila(servico):
     alertas = servico.monitorar()
     pacientes = servico.listar()
     aguardando = [p for p in pacientes if p.estado == "AGUARDANDO"]
@@ -152,11 +117,6 @@ def tela_fila(servico, modo):
                 ir_para("Cadastro e risco")
         st.caption(f"{len(exibidas)} de {len(linhas)} paciente(s) · Atualização a cada 5 segundos com a sessão aberta.")
     st.caption("Espera: tempo desde a chegada. SLA: prazo de referência. Estimativa: previsão sujeita a novas chegadas e reavaliações.")
-    if modo == "Demonstração":
-        with st.expander("Atalho de apresentação"):
-            if st.button("Executar um atendimento simulado", icon=":material/play_arrow:"):
-                acao(lambda: atender_simulado(servico), "Simulação concluída")
-            st.caption("Executa um atendimento fictício completo de um minuto.")
 
 
 def tela_atendimentos(servico):
@@ -356,7 +316,7 @@ def main():
     aplicar_estilo()
     if "pagina_destino" in st.session_state:
         st.session_state["navegacao"] = st.session_state.pop("pagina_destino")
-    pagina_inicial = "Fila de espera" if st.query_params.get("demonstracao") == "proposta" else "Cadastro e risco"
+    pagina_inicial = "Cadastro e risco"
     st.session_state.setdefault("navegacao", pagina_inicial)
     if st.session_state["navegacao"] not in PAGINAS:
         st.session_state["navegacao"] = pagina_inicial
@@ -377,7 +337,7 @@ def main():
     if "mensagem" in st.session_state:
         st.success(st.session_state.pop("mensagem"))
     if tela == "Fila de espera":
-        tela_fila(servico, modo)
+        tela_fila(servico)
     elif tela == "Atendimentos":
         tela_atendimentos(servico)
     elif tela == "Cadastro e risco":
