@@ -2,12 +2,13 @@
 
 import json
 import re
+import secrets
 from datetime import datetime
 from io import BytesIO
 from zoneinfo import ZoneInfo
 
 from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.styles import Alignment, Font, PatternFill, Protection
 from openpyxl.utils import get_column_letter
 
 
@@ -64,6 +65,20 @@ def exportar_excel(banco, agora):
                     e["tipo"].replace("_", " ").capitalize(),
                     "\n".join(f"{chave.replace('_', ' ').capitalize()}: {valor}"
                               for chave, valor in json.loads(e["detalhe"]).items())] for e in eventos])
+    # Proteção contra edição comum no Excel; não é garantia de inviolabilidade.
+    senha = secrets.token_urlsafe(32)
+    arquivo.security.lockStructure = True
+    arquivo.security.set_workbook_password(senha)
+    for aba in arquivo:
+        for linha in aba:
+            for celula in linha:
+                celula.protection = Protection(locked=True)
+        aba.protection.set_password(senha)
+        aba.protection.sheet = True
+        aba.protection.objects = True
+        aba.protection.scenarios = True
+        # Permite consultar os filtros existentes, mantendo as células bloqueadas.
+        aba.protection.autoFilter = False
     saida = BytesIO()
     arquivo.save(saida)
     return saida.getvalue()

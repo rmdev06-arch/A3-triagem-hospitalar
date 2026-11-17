@@ -34,3 +34,14 @@ class TestExportacao(unittest.TestCase):
             self.assertEqual(aba["G2"].value.year, 2026)
             self.assertEqual(aba.freeze_panes, "A2")
             self.assertEqual(arquivo["Histórico"].max_row, 3)
+            for planilha in (vazio, arquivo):
+                self.assertTrue(planilha.security.lockStructure)
+                self.assertTrue(planilha.security.workbookPassword)
+                for folha in planilha:
+                    self.assertTrue(folha.protection.sheet)
+                    self.assertTrue(folha.protection.password)
+                    self.assertTrue(folha.protection.insertRows)
+                    self.assertTrue(folha.protection.deleteColumns)
+                    self.assertTrue(folha.protection.formatCells)
+                    self.assertFalse(folha.protection.autoFilter)
+                    self.assertTrue(all(c.protection.locked for linha in folha for c in linha))

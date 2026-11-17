@@ -310,7 +310,7 @@ def tela_historico(servico):
     st.download_button("Exportar para Excel", exportar_excel(servico.banco, servico.relogio.agora()),
                         file_name="atendimentos.xlsx",
                         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", icon=":material/download:", type="primary")
-    st.caption("Planilha com pacientes e histórico dos atendimentos, organizada em duas abas.")
+    st.caption("Excel protegido para consulta, com pacientes e histórico. Registre alterações pelo sistema e exporte novamente.")
 
 
 def main():

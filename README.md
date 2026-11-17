@@ -38,3 +38,5 @@ Acesse http://localhost:8501/. O aplicativo usa somente operação local, com re
 
 Fluxograma de referência: [Miro](https://miro.com/app/board/uXjVHkZ_DIw=/).
 Apresentação final: 24/11/2026.
+
+A exportação Excel bloqueia edição de células e alteração da estrutura das abas. Os filtros continuam disponíveis. Essa proteção não torna a cópia baixada inviolável; os registros oficiais permanecem no banco do aplicativo.
