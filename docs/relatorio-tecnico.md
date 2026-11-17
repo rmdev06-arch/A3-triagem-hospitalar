@@ -42,7 +42,7 @@ O relógio de espera começa na chegada e termina no início do atendimento. Aus
 
 Aos 80% da janela surge `EM_RISCO`; acima do prazo surge `EXCEDIDO`. Início exatamente no limite cumpre o SLA. Uma solicitação pendente permanece visível e não gera um novo log a cada atualização. Depois de reavaliado, um paciente ainda em risco pode gerar nova solicitação após cinco minutos.
 
-Há uma vaga regular: uma chamada pendente ou um atendimento regular impede nova chamada. P1 representa um encaminhamento emergencial separado e inicia imediatamente no modelo. Isso é uma simplificação de capacidade, não gestão de leitos reais.
+Há três consultórios fixos. Cada um aceita uma chamada pendente ou atendimento regular por vez. A sala escolhida é salva no detalhe JSON do evento CHAMADA, sem modificar as tabelas. Registros anteriores sem sala correspondem ao Consultório 1. P1 mantém encaminhamento emergencial separado e imediato. A reserva da sala e a seleção pela fila ocorrem na mesma transação.
 
 Na primeira ausência, o paciente volta a aguardar, mantendo sua antiguidade, mas só fica elegível após dois minutos. Outros pacientes podem ser chamados durante esse intervalo. A segunda ausência encerra como `AUSENTE`. As transições inválidas são recusadas antes da gravação.
 
@@ -76,11 +76,11 @@ O Streamlit apresenta cinco áreas: cadastro e risco, fila de espera, atendiment
 
 O aplicativo usa exclusivamente operação local, com relógio real e persistência em `data/triagem.db`. Os cenários e o relógio simulado permanecem disponíveis para testes, sem controles de demonstração na interface.
 
-Posição e estimativa são fotografias, sujeitas a novas chegadas e reavaliações. A estimativa multiplica as pessoas à frente pela média de duração dos atendimentos regulares concluídos; antes de haver amostra, usa dez minutos didáticos. Uma vaga ocupada acrescenta uma duração estimada inteira. O SLA é apresentado separadamente.
+Posição e estimativa são fotografias, sujeitas a novas chegadas e reavaliações. A estimativa agrupa a posição e os consultórios ocupados em lotes de três vagas e multiplica os lotes pela duração média dos atendimentos regulares concluídos; antes de haver amostra, usa dez minutos. É uma aproximação, sem prever a duração restante de cada consulta. O SLA é apresentado separadamente.
 
 ## 8. Validação realizada
 
-A suíte do projeto contém 35 testes; o teste do aplicativo de estudos fica na pasta irmã. São 7 de domínio/fila, 17 de serviço/SQL, 10 percursos Streamlit AppTest e 1 de exibição segura da tabela. Eles cobrem fronteiras de SLA, FIFO, justiça e proteções, transições, ausência, reavaliação, emergência, concorrência, rollback, reinício, SQL restaurável e 200 pacientes.
+A suíte do projeto contém 42 testes. Cobrem SLA, FIFO, justiça, ausência, reavaliação, emergência, concorrência, rollback, reinício, SQL, Excel protegido e percursos Streamlit. Os testes adicionais verificam salas simultâneas, persistência e liberação das vagas, rechamada sem ultrapassar a fila e estimativa com três consultórios.
 
 Também foi executado o aplicativo no Chrome: carregamento, quatro atendimentos pela cota e download do arquivo SQL. O download foi restaurado com integridade `ok` e 21 eventos. O cenário produziu a ordem `2, 3, 4, 1`, com o paciente 1 mantendo P5. A espera média foi 46,5 min e o cumprimento de SLA foi 75%; o P5 já estava no limite ao início da demonstração, mostrando um atraso real em vez de esconder a violação.
 
@@ -88,6 +88,9 @@ O teste de carga é funcional com 200 pacientes, não uma certificação de capa
 
 ## 9. Limitações e conclusão técnica
 
-A implementação cobre o fluxo acadêmico solicitado. Não possui validação clínica, autenticação, permissões por usuário, atendimento em múltiplas vagas regulares, gestão de leitos, integração hospitalar ou serviço permanente de monitoramento. A previsão completa custa O(n²), escolha aceitável para o tamanho didático observado; essas limitações são documentadas, não ocultadas.
+A implementação cobre o fluxo acadêmico solicitado. Não possui validação clínica, autenticação, permissões por usuário, cadastro dinâmico de consultórios, gestão de leitos, integração hospitalar ou serviço permanente de monitoramento. A previsão completa custa O(n²), escolha aceitável para o tamanho didático observado; essas limitações são documentadas, não ocultadas.
 
 O grupo ainda deve preencher os integrantes, revisar a política com o professor, produzir contribuições próprias rastreáveis e tornar o repositório público após revisão dos dados. O repositório estava privado na consulta inicial. A preparação individual é parte da entrega: cada estudante deve explicar e exercitar os módulos que apresentar.
+
+
+Atualização visual de 17/11/2026: Inter, cores clínicas P1–P5 preservadas, espaçamentos padronizados, pulseira vinculada ao ID e protocolo agrupado. Apenas transições CSS de 180 ms em hover/foco, desativadas com prefers-reduced-motion.

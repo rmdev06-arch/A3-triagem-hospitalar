@@ -5,7 +5,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from triagem.modelos import PRIORIDADES
+from triagem.modelos import PERGUNTAS, PRIORIDADES
 
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -65,14 +65,37 @@ def tabela_fila(linhas, pacientes, horario):
         posicao = linha["Posição prevista"]
         posicao = f"{posicao:02d}" if posicao is not None else "—"
         estimativa = linha["Estimativa (min)"]
-        estimativa = f"≈ {estimativa:g} min" if estimativa is not None else "Aguarda rechamada"
+        estimativa = f"≈ {int(estimativa)} min" if estimativa is not None else "Aguarda rechamada"
         sintoma = p.protocolo.get("sintomas", "Cadastro emergencial")
         motivo = " · cota de justiça" if linha["Critério"] == "COTA_JUSTICA" else ""
         corpo.append(f'''<tr><td>{posicao}</td><td><strong>{escape(p.nome)}</strong>
           <small>ID {p.id:04d} · {escape(sintoma)}</small></td>
-          <td>{prioridade(p.prioridade)}</td><td>{escape(horario(p.chegada).split()[-1][:5])}</td>
-          <td>{linha["Espera (min)"]:g} min</td><td>{sla(linha["SLA"])}</td>
+          <td>{pulseira_paciente(p)}</td><td>{escape(horario(p.chegada).split()[-1][:5])}</td>
+          <td>{int(linha["Espera (min)"])} min</td><td>{sla(linha["SLA"])}</td>
           <td>{estimativa}<small>{escape(motivo)}</small></td></tr>''')
     st.html('''<div class="table-scroll"><table class="queue-table"><thead><tr>
     <th>POS.</th><th>PACIENTE</th><th>PRIORIDADE</th><th>ENTRADA</th><th>ESPERA</th><th>SLA</th><th>ESTIMATIVA</th>
     </tr></thead><tbody>''' + ''.join(corpo) + '</tbody></table></div>')
+
+
+def pulseira_paciente(paciente):
+    nome, cor, _ = PRIORIDADES[paciente.prioridade]
+    return (f'<span class="patient-band p{paciente.prioridade}" '
+            f'aria-label="Pulseira {cor}, paciente {paciente.id:04d}, prioridade {paciente.prioridade}">'
+            f'<b>P{paciente.prioridade}</b><span>{escape(nome)}<small>ID {paciente.id:04d} · {cor}</small></span></span>')
+
+
+def protocolo_paciente(protocolo):
+    grupos = [
+        ("Motivo e sinais de alerta", ["sintomas", "sinais_alerta"], "protocol-priority"),
+        ("Alergias e reações", ["alergias_medicamentos", "outras_alergias", "reacoes_graves"], ""),
+        ("Condições e cuidados recentes", ["doencas", "medicamentos_continuos", "medicamentos_24h",
+                                         "procedimentos_recentes", "condicoes_especiais"], ""),
+    ]
+    blocos = []
+    for titulo_grupo, chaves, classe in grupos:
+        campos = "".join(f'<div class="protocol-field"><dt>{escape(PERGUNTAS[chave])}</dt>'
+                         f'<dd>{escape(str(protocolo.get(chave, "Não informado")))}</dd></div>' for chave in chaves)
+        blocos.append(f'<section class="protocol-group {classe}"><h4>{titulo_grupo}</h4>'
+                      f'<dl class="protocol-grid">{campos}</dl></section>')
+    st.html('<div class="protocol">' + ''.join(blocos) + '</div>')

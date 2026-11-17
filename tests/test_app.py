@@ -56,6 +56,8 @@ class TestApp(unittest.TestCase):
     def test_cadastro_chamada_inicio_fim_e_exportacao(self):
         self.navegar("Cadastro e risco")
         self.clicar("Iniciar cadastro regular")
+        self.assertFalse(any(b.label == "Iniciar cadastro regular" for b in self.app.button))
+        self.assertTrue(any(i.label == "Nome fictício" for i in self.app.text_input))
         self.elemento("text_input", "Nome fictício").set_value("Ana fictícia")
         self.elemento("text_input", "Profissional responsável").set_value("Enf. teste")
         self.elemento("text_input", "Principal sintoma ou motivo da procura").set_value("Exemplo fictício")
@@ -71,7 +73,10 @@ class TestApp(unittest.TestCase):
         self.assertEqual(self.consultar("SELECT json_extract(detalhe, '$.observacao') FROM eventos "
                                         "WHERE tipo='FIM_ATENDIMENTO'"),
                          [("Paciente consultado, atestado e laudo entregues",)])
-        self.navegar("Histórico e SQL")
+        import streamlit as st
+        with patch("streamlit.download_button", wraps=st.download_button) as baixar:
+            self.navegar("Histórico")
+            self.assertRegex(baixar.call_args.kwargs["file_name"], r"^Atendimentos - \d{2}-\d{2}-\d{4}\.xlsx$")
         self.assertEqual(len(self.app.get("download_button")), 1)
         self.assertEqual(self.consultar("SELECT count(*) FROM eventos"), [(4,)])
 
@@ -93,7 +98,7 @@ class TestApp(unittest.TestCase):
         self.navegar("Atendimentos")
         self.clicar("Registrar ausência")
         self.navegar("Fila de espera")
-        self.clicar("Chamar próximo paciente")
+        self.assertTrue(self.elemento("button", "Chamar próximo paciente").disabled)
         self.assertEqual(self.consultar("SELECT chamadas FROM pacientes"), [(1,)])
         self.relogio.avancar(2)
         self.app.run()
@@ -171,6 +176,31 @@ class TestApp(unittest.TestCase):
         self.sem_erros()
         self.assertEqual(self.app.session_state["navegacao"], "Cadastro e risco")
         self.assertFalse(any(b.label == "Estudo e apresentação" for b in self.app.button))
+
+    def test_dois_consultorios_na_interface(self):
+        self.cenario("Prioridades e emergência")
+        self.clicar("Chamar próximo paciente")
+        self.navegar("Fila de espera")
+        self.elemento("selectbox", "Consultório para chamada").set_value("Consultório 2").run()
+        self.clicar("Chamar próximo paciente")
+        self.assertEqual(self.consultar("SELECT count(*) FROM pacientes WHERE estado='CHAMADO'"), [(2,)])
+        self.assertEqual(self.consultar("SELECT json_extract(detalhe, '$.sala') FROM eventos WHERE tipo='CHAMADA' ORDER BY id"),
+                         [("Consultório 1",), ("Consultório 2",)])
+
+    def test_rechamada_pela_reavaliacao_preserva_intervalo(self):
+        self.cenario("Ausência e rechamada")
+        self.navegar("Atendimentos")
+        self.clicar("Registrar ausência")
+        self.navegar("Reavaliação")
+        self.assertTrue(self.elemento("button", "Chamar / rechamar paciente").disabled)
+        self.elemento("text_input", "Profissional da reavaliação").set_value("Equipe fictícia")
+        self.elemento("text_area", "Justificativa clínica informada").set_value("Avaliação mantida")
+        self.clicar("Registrar reavaliação")
+        self.relogio.avancar(2)
+        self.app.run()
+        self.clicar("Chamar / rechamar paciente")
+        self.assertEqual(self.consultar("SELECT estado, chamadas FROM pacientes"), [("CHAMADO", 2)])
+        self.assertEqual(self.app.session_state["navegacao"], "Atendimentos")
 
 
 if __name__ == "__main__":

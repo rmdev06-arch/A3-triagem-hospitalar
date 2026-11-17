@@ -1,8 +1,8 @@
 [theme]
-primaryColor = "#15283f"
-backgroundColor = "#f5f7fa"
+primaryColor = "#163047"
+backgroundColor = "#f3f6f9"
 secondaryBackgroundColor = "#ffffff"
-textColor = "#15283f"
+textColor = "#163047"
 showWidgetBorder = true
 borderColor = "#7c8d9b"
 font = "Inter, sans-serif"
@@ -14,7 +14,7 @@ url = "app/static/inter-latin.woff2"
 weight = "400 750"
 
 [theme.sidebar]
-primaryColor = "#167a86"
+primaryColor = "#116773"
 backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#eef4f6"
 

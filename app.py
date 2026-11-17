@@ -14,16 +14,16 @@ from triagem.banco import BancoDados
 from triagem.exportacao import exportar_excel
 from triagem.interface import (
     aplicar_estilo, indicadores, legenda_prioridades, marca, prioridade as selo_prioridade,
-    sla as selo_sla, tabela_fila, titulo, vazio,
+    sla as selo_sla, tabela_fila, titulo, vazio, pulseira_paciente, protocolo_paciente,
 )
 from triagem.modelos import PERGUNTAS, PRIORIDADES, Relogio
-from triagem.servico import ServicoTriagem
+from triagem.servico import SALAS, ServicoTriagem
 
 
 RAIZ = Path(__file__).resolve().parent
 PASTA_DADOS = Path(os.environ.get("A3_DATA_DIR", str(RAIZ / "data")))
 PAGINAS = ["Cadastro e risco", "Fila de espera", "Atendimentos", "Reavaliação",
-           "Histórico e SQL"]
+           "Histórico"]
 ESTADOS = {"AGUARDANDO": "Aguardando", "CHAMADO": "Chamado",
            "EM_ATENDIMENTO": "Em atendimento", "CONCLUIDO": "Concluído", "AUSENTE": "Ausente"}
 
@@ -68,7 +68,7 @@ def preparar_servico():
 
 
 def cartao_paciente(p, agora, extra=""):
-    st.html(f'''<div class="patient-line"><h3>{escape(p.nome)}</h3>{selo_prioridade(p.prioridade)}</div>
+    st.html(f'''<div class="patient-line"><h3>{escape(p.nome)}</h3>{pulseira_paciente(p)}</div>
     <div class="patient-meta">ID {p.id:04d} · {escape(ESTADOS[p.estado])} ·
     chegada {escape(horario(p.chegada))} {escape(extra)}</div>''')
 
@@ -88,15 +88,18 @@ def tela_fila(servico):
         alerta.warning(f"{len(alertas)} paciente(s) com SLA em risco ou excedido. Reavaliação clínica necessária.")
         if botao.button("Abrir reavaliação", width="stretch"):
             ir_para("Reavaliação")
-    ocupada = any(p.prioridade != 1 and p.estado in ("CHAMADO", "EM_ATENDIMENTO") for p in pacientes)
-    esquerda, direita = st.columns([3, 1.4], vertical_alignment="center")
-    disponivel = esquerda.checkbox("Atendimento regular disponível", value=True)
-    if ocupada:
-        esquerda.caption("A vaga regular está ocupada ou há uma chamada pendente. Continue em Atendimentos.")
+    ocupadas = servico.salas_ocupadas()
+    livres = [sala for sala in SALAS if sala not in ocupadas]
+    esquerda, direita = st.columns([2, 1.5], vertical_alignment="bottom")
+    sala = esquerda.selectbox("Consultório para chamada", livres or ["Todos ocupados"], disabled=not livres)
+    elegiveis = any(linha["Posição prevista"] is not None for linha in linhas)
     if direita.button("Chamar próximo paciente", type="primary", width="stretch",
-                       icon=":material/campaign:", disabled=ocupada or not disponivel or not linhas):
-        acao(lambda: servico.chamar_proximo(disponivel), "Paciente chamado", "Atendimentos")
-    if ocupada and st.button("Abrir atendimentos", icon=":material/medical_services:"):
+                       icon=":material/campaign:", disabled=not livres or not elegiveis):
+        acao(lambda: servico.chamar_proximo(sala=sala), "Paciente chamado", "Atendimentos")
+    st.caption(f"{len(livres)} de {len(SALAS)} consultórios livres. A ordem de prioridade é mantida em cada chamada.")
+    if linhas and not elegiveis:
+        st.info("Aguardando o intervalo de dois minutos para rechamada. A fila atualiza automaticamente.")
+    if ocupadas and st.button("Abrir atendimentos", icon=":material/medical_services:"):
         ir_para("Atendimentos")
     with st.container(border=True, key="fila_card"):
         st.markdown("### Pacientes aguardando")
@@ -124,6 +127,7 @@ def tela_atendimentos(servico):
     servico.monitorar()
     agora = servico.relogio.agora()
     pacientes = servico.listar()
+    salas = {paciente_id: sala for sala, paciente_id in servico.salas_ocupadas().items()}
     chamados = [p for p in pacientes if p.estado == "CHAMADO"]
     ativos = [p for p in pacientes if p.estado == "EM_ATENDIMENTO"]
     titulo("Atendimentos", "Confirme a presença de quem foi chamado e registre a conclusão dos atendimentos em andamento.")
@@ -133,7 +137,7 @@ def tela_atendimentos(servico):
         with st.container(border=True, key="chamadas"):
             st.markdown("### Aguardando confirmação de presença")
             for p in chamados:
-                cartao_paciente(p, agora, f"· tentativa {p.chamadas} de 2")
+                cartao_paciente(p, agora, f"· {salas.get(p.id, 'Emergência')} · tentativa {p.chamadas} de 2")
                 esquerda, direita = st.columns(2)
                 if esquerda.button("Compareceu: iniciar atendimento", key=f"inicio-{p.id}",
                                     type="primary", width="stretch", icon=":material/check:"):
@@ -145,7 +149,7 @@ def tela_atendimentos(servico):
         with st.container(border=True, key="em_atendimento"):
             st.markdown("### Em atendimento")
             for p in ativos:
-                cartao_paciente(p, agora, f"· início {horario(p.inicio).split()[-1]} · {(agora-p.inicio)/60:.1f} min de atendimento")
+                cartao_paciente(p, agora, f"· {salas.get(p.id, 'Emergência')} · início {horario(p.inicio).split()[-1]} · {int((agora-p.inicio)/60)} min de atendimento")
                 if st.button("Finalizar atendimento", key=f"finalizar-{p.id}", icon=":material/task_alt:"):
                     st.session_state["finalizando"] = p.id
                 if st.session_state.get("finalizando") == p.id:
@@ -169,26 +173,31 @@ def tela_atendimentos(servico):
 
 
 def tela_cadastro(servico):
-    titulo("Cadastro e risco", "Na chegada, verifique se há sinais de emergência imediata. Escolha o fluxo para este paciente.")
-    principal, apoio = st.columns([1.7, 1], gap="medium")
-    with apoio:
-        with st.container(border=True, key="legenda"):
-            legenda_prioridades()
-    with principal:
-        with st.container(border=True, key="decisao"):
-            st.markdown("### Como o paciente chega?")
-            st.caption("A equipe define o risco. O sistema registra a decisão.")
-            with st.container(key="escolha_p1"):
-                if st.button("Sim, emergência imediata", type="primary", width="stretch",
-                             icon=":material/emergency_home:"):
-                    st.session_state["fluxo_cadastro"] = "P1"
-            st.caption("P1 · Identificação rápida e atendimento imediato.")
-            if st.button("Iniciar cadastro regular", width="stretch", icon=":material/person_add:"):
-                st.session_state["fluxo_cadastro"] = "regular"
-            st.caption("P2–P5 · Identificação, protocolo de segurança e classificação.")
+    titulo("Cadastro e risco", "Receba o paciente, registre a avaliação e encaminhe para o cuidado adequado.")
     fluxo = st.session_state.get("fluxo_cadastro")
     if fluxo is None:
+        principal, apoio = st.columns([1.7, 1], gap="medium")
+        with apoio:
+            with st.container(border=True, key="legenda"):
+                legenda_prioridades()
+        with principal:
+            with st.container(border=True, key="decisao"):
+                st.markdown("### Como o paciente chega?")
+                st.caption("A equipe define o risco. O sistema registra a decisão.")
+                with st.container(key="escolha_p1"):
+                    if st.button("Sim, emergência imediata", type="primary", width="stretch",
+                                 icon=":material/emergency_home:"):
+                        st.session_state["fluxo_cadastro"] = "P1"
+                        st.rerun()
+                st.caption("P1 · Identificação rápida e atendimento imediato.")
+                if st.button("Iniciar cadastro regular", width="stretch", icon=":material/person_add:"):
+                    st.session_state["fluxo_cadastro"] = "regular"
+                    st.rerun()
+                st.caption("P2–P5 · Identificação, protocolo de segurança e classificação.")
         return
+    if st.button("Voltar à escolha do cadastro", icon=":material/arrow_back:"):
+        st.session_state.pop("fluxo_cadastro", None)
+        st.rerun()
     if fluxo == "P1":
       with st.container(key="emergencia"):
         st.markdown("### Encaminhamento imediato · P1")
@@ -262,14 +271,27 @@ def tela_reavaliacao(servico):
                 acao(lambda: servico.reavaliar(id, prioridade, profissional, motivo),
                      "Reavaliação registrada", "Atendimentos" if prioridade == 1 else None)
         with st.expander("Consultar protocolo de segurança"):
-            for chave, resposta in p.protocolo.items():
-                st.text(f"{PERGUNTAS.get(chave, chave)}: {resposta}")
+            protocolo_paciente(p.protocolo)
     with apoio:
         with st.container(border=True, key="reavaliacao_form"):
             st.markdown("### Regras de segurança")
             st.write("A prioridade muda somente após avaliação humana. Se mantida, o paciente continua monitorado.")
             st.caption("O prazo já assumido não é ampliado. Uma classificação P1 encaminha imediatamente ao atendimento.")
             legenda_prioridades()
+
+    if p.estado == "AGUARDANDO":
+        st.divider()
+        st.markdown("### Chamada após reavaliação")
+        livres = [s for s in SALAS if s not in servico.salas_ocupadas()]
+        # A posição do painel inclui a cota de justiça e o intervalo de ausência.
+        proximo = next((l["ID"] for l in servico.painel() if l["Posição prevista"] == 1), None)
+        sala = st.selectbox("Consultório para rechamada", livres or ["Todos ocupados"], disabled=not livres)
+        if st.button("Chamar / rechamar paciente", type="primary", disabled=not livres or proximo != p.id):
+            acao(lambda: servico.chamar_proximo(sala=sala, paciente_id=p.id), "Paciente chamado", "Atendimentos")
+        if proximo != p.id:
+            st.caption("A chamada respeita a ordem da fila e o intervalo de dois minutos após ausência.")
+    elif st.button("Abrir chamada pendente", icon=":material/campaign:"):
+        ir_para("Atendimentos")
 
 
 def tela_historico(servico):
@@ -308,7 +330,7 @@ def tela_historico(servico):
                           format_func=lambda id: "Todos" if id is None else f"ID {id:04d}")
         st.dataframe(servico.banco.historico(id), hide_index=True, width="stretch")
     st.download_button("Exportar para Excel", exportar_excel(servico.banco, servico.relogio.agora()),
-                        file_name="atendimentos.xlsx",
+                        file_name=f"Atendimentos - {datetime.fromtimestamp(servico.relogio.agora(), ZoneInfo('America/Sao_Paulo')):%d-%m-%Y}.xlsx",
                         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", icon=":material/download:", type="primary")
     st.caption("Excel protegido para consulta, com pacientes e histórico. Registre alterações pelo sistema e exporte novamente.")
 
@@ -334,8 +356,6 @@ def main():
                     ir_para(pagina)
         st.divider()
         servico, modo = preparar_servico()
-    st.html(f'''<div class="topbar"><span><span class="status-dot"></span>{escape(modo)} · dados fictícios</span>
-    <time>{escape(horario(servico.relogio.agora()))}</time></div>''')
     if "mensagem" in st.session_state:
         st.success(st.session_state.pop("mensagem"))
     if tela == "Fila de espera":
@@ -346,7 +366,7 @@ def main():
         tela_cadastro(servico)
     elif tela == "Reavaliação":
         tela_reavaliacao(servico)
-    elif tela == "Histórico e SQL":
+    elif tela == "Histórico":
         tela_historico(servico)
     st.html('<div class="footer"><span>A3 · Triagem Hospitalar</span><span>Simulador acadêmico · Sem uso clínico real</span></div>')
 
