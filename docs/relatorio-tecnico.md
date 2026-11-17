@@ -60,7 +60,7 @@ A proteção às prioridades maiores limita a garantia: sob fluxo contínuo de c
 
 O serviço recebe banco e relógio pelo construtor e cria sua fila. Essa passagem explícita de objetos permite testes sem rede e sem esperar minutos reais. Não há servidor de API, ORM, contêineres ou camadas adicionais que não contribuam para o objetivo didático.
 
-O [UML completo](arquitetura/classes.md), o [modelo de dados](arquitetura/README.md) e o [dicionário](dicionario.md) descrevem os nomes que existem no código.
+O [UML completo](arquitetura/classes.md), o [dicionário](dicionario.md) descrevem os nomes que existem no código.
 
 ## 6. Persistência e auditoria
 
@@ -68,11 +68,11 @@ SQLite guarda `pacientes`, `eventos` e `controle`. `BEGIN IMMEDIATE` serializa o
 
 Eventos guardam paciente, instante, tipo, detalhes JSON e fotografias da fila antes/depois. Essas fotografias são ordenadas pela chave clínica e incluem estados/elegibilidade; a escolha administrativa concreta fica no detalhe da chamada. O aplicativo não oferece edição ou exclusão de eventos. Triggers recusam alterações acidentais por SQL, mas um administrador com acesso ao arquivo pode remover essas proteções. Não há alegação de auditoria criptográfica.
 
-O botão de exportação gera um dump SQL consistente e completo, com schema e dados. `sql/schema.sql` é o esquema inicial; `output/sql/logs.sql` é um exemplo executável com dados fictícios. A restauração foi testada em banco vazio com `integrity_check` e `foreign_key_check`.
+O botão de exportação gera um dump SQL consistente e completo, com schema e dados. `sql/schema.sql` é o esquema inicial; `sql/logs.sql` é um exemplo executável com dados fictícios. A restauração foi testada em banco vazio com `integrity_check` e `foreign_key_check`.
 
 ## 7. Interface e observação
 
-O Streamlit apresenta cinco áreas: fila/atendimento, cadastro/risco, reavaliação, histórico/SQL e estudos/apresentação. O painel usa um fragmento que atualiza a cada cinco segundos enquanto a sessão está aberta. A aplicação não possui monitor de segundo plano quando não há painel ativo.
+O Streamlit apresenta cinco áreas: cadastro e risco, fila de espera, atendimentos, reavaliação e histórico/SQL. O painel usa um fragmento que atualiza a cada cinco segundos enquanto a sessão está aberta. A aplicação não possui monitor de segundo plano quando não há painel ativo.
 
 O modo demonstração usa bases separadas por sessão e relógio controlado. Preparar outro cenário cria uma nova base; os dados anteriores não são apagados. O relógio simulado existe na sessão: após perder essa sessão, a demonstração deve ser preparada novamente. A operação local usa relógio real e `data/triagem.db`.
 
@@ -80,11 +80,11 @@ Posição e estimativa são fotografias, sujeitas a novas chegadas e reavaliaç�
 
 ## 8. Validação realizada
 
-A suíte atual tem 36 testes aprovados. São 7 de domínio/fila, 17 de serviço/SQL, 10 percursos Streamlit AppTest, 1 de exibição segura da tabela e 1 de abertura dos materiais de estudo. Eles cobrem fronteiras de SLA, FIFO, justiça e proteções, transições, ausência, reavaliação, emergência, concorrência, rollback, reinício, SQL restaurável e 200 pacientes.
+A suíte do projeto contém 35 testes; o teste do aplicativo de estudos fica na pasta irmã. São 7 de domínio/fila, 17 de serviço/SQL, 10 percursos Streamlit AppTest e 1 de exibição segura da tabela. Eles cobrem fronteiras de SLA, FIFO, justiça e proteções, transições, ausência, reavaliação, emergência, concorrência, rollback, reinício, SQL restaurável e 200 pacientes.
 
 Também foi executado o aplicativo no Chrome: carregamento, quatro atendimentos pela cota e download do arquivo SQL. O download foi restaurado com integridade `ok` e 21 eventos. O cenário produziu a ordem `2, 3, 4, 1`, com o paciente 1 mantendo P5. A espera média foi 46,5 min e o cumprimento de SLA foi 75%; o P5 já estava no limite ao início da demonstração, mostrando um atraso real em vez de esconder a violação.
 
-O teste de carga é funcional com 200 pacientes, não uma certificação de capacidade hospitalar. Mais detalhes estão em [evidências](evidencias/validacao.md).
+O teste de carga é funcional com 200 pacientes, não uma certificação de capacidade hospitalar. Os registros anteriores de validação foram preservados na pasta irmã de estudos.
 
 ## 9. Limitações e conclusão técnica
 
