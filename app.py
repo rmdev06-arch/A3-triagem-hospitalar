@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 import streamlit as st
 
 from triagem.banco import BancoDados
+from triagem.exportacao import exportar_excel
 from triagem.interface import (
     aplicar_estilo, indicadores, legenda_prioridades, marca, prioridade as selo_prioridade,
     sla as selo_sla, tabela_fila, titulo, vazio,
@@ -306,9 +307,10 @@ def tela_historico(servico):
         id = st.selectbox("Filtrar eventos por paciente", [None] + [p.id for p in pacientes],
                           format_func=lambda id: "Todos" if id is None else f"ID {id:04d}")
         st.dataframe(servico.banco.historico(id), hide_index=True, width="stretch")
-    st.download_button("Baixar auditoria SQL", servico.banco.exportar_sql(), file_name="logs.sql",
-                        mime="text/plain", icon=":material/download:", type="primary")
-    st.caption("Exportação da base selecionada, com schema, pacientes, controle e eventos. Restaure em banco vazio.")
+    st.download_button("Exportar para Excel", exportar_excel(servico.banco, servico.relogio.agora()),
+                        file_name="atendimentos.xlsx",
+                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", icon=":material/download:", type="primary")
+    st.caption("Planilha com pacientes e histórico dos atendimentos, organizada em duas abas.")
 
 
 def main():

@@ -21,6 +21,7 @@ Acesse http://localhost:8501/. O aplicativo usa somente operação local, com re
 - `triagem/modelos.py`: paciente, prioridades, configuração e relógios.
 - `triagem/fila.py`: seleção por prioridade, chegada e cota de justiça.
 - `triagem/servico.py`: cadastro, chamada, atendimento e reavaliação.
+- `triagem/exportacao.py`: relatório Excel com pacientes e histórico.
 - `triagem/banco.py`: persistência e auditoria SQL.
 - `triagem/interface.py` e `triagem/cenarios.py`: elementos visuais e cenários de demonstração.
 - `assets/`, `static/` e `.streamlit/`: aparência e configuração.

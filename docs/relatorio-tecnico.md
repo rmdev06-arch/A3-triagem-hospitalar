@@ -68,7 +68,7 @@ SQLite guarda `pacientes`, `eventos` e `controle`. `BEGIN IMMEDIATE` serializa o
 
 Eventos guardam paciente, instante, tipo, detalhes JSON e fotografias da fila antes/depois. Essas fotografias são ordenadas pela chave clínica e incluem estados/elegibilidade; a escolha administrativa concreta fica no detalhe da chamada. O aplicativo não oferece edição ou exclusão de eventos. Triggers recusam alterações acidentais por SQL, mas um administrador com acesso ao arquivo pode remover essas proteções. Não há alegação de auditoria criptográfica.
 
-O botão de exportação gera um dump SQL consistente e completo, com schema e dados. `sql/schema.sql` é o esquema inicial; `sql/logs.sql` é um exemplo executável com dados fictícios. A restauração foi testada em banco vazio com `integrity_check` e `foreign_key_check`.
+O botão de exportação gera uma planilha Excel (.xlsx) com abas de pacientes e histórico, filtros e datas locais. A exportação SQL permanece disponível no módulo BancoDados para auditoria técnica e testes. `sql/schema.sql` é o esquema inicial; `sql/logs.sql` é um exemplo executável com dados fictícios. A restauração foi testada em banco vazio com `integrity_check` e `foreign_key_check`.
 
 ## 7. Interface e observação
 
