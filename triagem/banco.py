@@ -95,6 +95,21 @@ class BancoDados:
             "SELECT valor FROM controle WHERE chave = 'regulares_seguidos'"
         ).fetchone()[0]
 
+    def salas_ocupadas(self, conexao) -> dict[str, int]:
+        """A última chamada informa a sala; encerrar ou ausentar libera a vaga."""
+        ocupadas = {}
+        for paciente in self.listar(conexao):
+            if paciente.prioridade == 1 or paciente.estado not in ("CHAMADO", "EM_ATENDIMENTO"):
+                continue
+            evento = conexao.execute(
+                "SELECT detalhe FROM eventos WHERE paciente_id = ? AND tipo = 'CHAMADA' "
+                "ORDER BY id DESC LIMIT 1", (paciente.id,)).fetchone()
+            detalhe = json.loads(evento[0]) if evento else {}
+            # Registros anteriores usavam uma única vaga, equivalente ao consultório 1.
+            sala = detalhe.get("sala", "Consultório 1")
+            ocupadas[sala] = paciente.id
+        return ocupadas
+
     def definir_contador(self, conexao, valor: int) -> None:
         conexao.execute("UPDATE controle SET valor = ? "
                         "WHERE chave = 'regulares_seguidos'", (valor,))

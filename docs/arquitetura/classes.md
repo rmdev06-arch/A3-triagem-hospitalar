@@ -81,7 +81,8 @@ classDiagram
         +cadastrar(nome, idade, prioridade, profissional, protocolo) Paciente
         +listar() list
         +obter(paciente_id) Paciente
-        +chamar_proximo(disponivel) Optional~Paciente~
+        +salas_ocupadas() dict
+        +chamar_proximo(disponivel, sala, paciente_id) Optional~Paciente~
         +iniciar(paciente_id) Paciente
         +registrar_ausencia(paciente_id) Paciente
         +finalizar(paciente_id, observacao) Paciente

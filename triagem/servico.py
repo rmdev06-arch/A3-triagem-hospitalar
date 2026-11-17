@@ -8,6 +8,8 @@ from triagem.modelos import (
     Configuracao, Paciente, PERGUNTAS, PRIORIDADES, Relogio, validar_prioridade,
 )
 
+SALAS = ("Consultório 1", "Consultório 2", "Consultório 3")
+
 
 class ServicoTriagem:
     def __init__(self, banco: BancoDados, relogio: Relogio | None = None,
@@ -65,20 +67,28 @@ class ServicoTriagem:
         with self.banco.conectar() as conexao:
             return self.banco.obter(conexao, paciente_id)
 
-    def chamar_proximo(self, disponivel: bool = True) -> Paciente | None:
+    def salas_ocupadas(self) -> dict[str, int]:
+        with self.banco.conectar() as conexao:
+            return self.banco.salas_ocupadas(conexao)
+
+    def chamar_proximo(self, disponivel: bool = True, sala: str = SALAS[0],
+                       paciente_id: int | None = None) -> Paciente | None:
         if not disponivel:
             return None
+        if sala not in SALAS:
+            raise ValueError("Selecione um consultório válido.")
         agora = self.relogio.agora()
         with self.banco.transacao() as conexao:
             pacientes = self.banco.listar(conexao)
-            # Uma vaga regular; emergências têm encaminhamento separado.
-            if any(p.prioridade != 1 and p.estado in ("CHAMADO", "EM_ATENDIMENTO")
-                   for p in pacientes):
-                raise ValueError("A vaga regular está ocupada ou há chamada pendente.")
+            # Reserva e seleção são verificadas juntas, inclusive entre sessões.
+            if sala in self.banco.salas_ocupadas(conexao):
+                raise ValueError(f"{sala}: vaga ocupada ou chamada pendente.")
             paciente, motivo = self.fila.selecionar(
                 pacientes, agora, self.banco.contador(conexao))
             if paciente is None:
                 return None
+            if paciente_id is not None and paciente.id != paciente_id:
+                raise ValueError("Há outro paciente à frente. Respeite a ordem da fila.")
             antes = self.banco.retrato_fila(conexao)
             paciente.estado = "CHAMADO"
             paciente.chamadas += 1
@@ -88,7 +98,7 @@ class ServicoTriagem:
                         else self.banco.contador(conexao) + 1)
             self.banco.definir_contador(conexao, contador)
             self.banco.registrar(conexao, paciente, agora, "CHAMADA", {
-                "tentativa": paciente.chamadas, "motivo": motivo}, antes)
+                "tentativa": paciente.chamadas, "motivo": motivo, "sala": sala}, antes)
             return paciente
 
     def iniciar(self, paciente_id: int) -> Paciente:
@@ -213,8 +223,8 @@ class ServicoTriagem:
                     if p.estado == "CONCLUIDO" and p.prioridade != 1]
         media = (sum(duracoes) / len(duracoes) if duracoes
                  else self.configuracao.duracao_estimada_min)
-        vaga_ocupada = any(p.prioridade != 1 and p.estado in ("CHAMADO", "EM_ATENDIMENTO")
-                           for p in pacientes)
+        ocupadas = sum(p.prioridade != 1 and p.estado in ("CHAMADO", "EM_ATENDIMENTO")
+                       for p in pacientes)
         linhas = []
         for p in pacientes:
             if p.estado not in ("AGUARDANDO", "CHAMADO"):
@@ -222,7 +232,7 @@ class ServicoTriagem:
             posicao, motivo = posicoes.get(p.id, (None, "AGUARDA_RECHAMADA"))
             if p.estado == "CHAMADO":
                 motivo = "CHAMADA_PENDENTE"
-            estimativa = (max(0, posicao - 1 + int(vaga_ocupada)) * media
+            estimativa = (((posicao - 1 + ocupadas) // len(SALAS)) * media
                           if posicao is not None else None)
             linhas.append({
                 "ID": p.id, "Nome": p.nome, "Prioridade": f"P{p.prioridade}",

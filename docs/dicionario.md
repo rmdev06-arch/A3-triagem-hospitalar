@@ -84,7 +84,7 @@ Construtor: `banco` obrigatório; `relogio` e `configuracao` opcionais. Guarda e
 | cadastrar | nome, idade, prioridade, profissional, protocolo → Paciente | Entrada regular ou P1 direto; valida cadastro e registra evento |
 | listar | nenhuma → lista | Recupera pacientes persistidos |
 | obter | ID → Paciente | Recupera paciente ou lança ValueError |
-| chamar_proximo | disponivel=True → Paciente ou None | Valida vaga, seleciona, conta tentativa e audita motivo |
+| chamar_proximo | disponivel=True, sala, paciente_id=None → Paciente ou None | Reserva o consultório, respeita a fila e audita a sala |
 | iniciar | ID → Paciente | Exige CHAMADO, confirma presença e saída da fila |
 | registrar_ausencia | ID → Paciente | Exige CHAMADO; volta com intervalo ou encerra AUSENTE |
 | finalizar | ID, observação → Paciente | Exige EM_ATENDIMENTO; registra duração, espera e SLA |
@@ -119,3 +119,5 @@ Em `app.py`: `horario` formata tempo; `rotulo_prioridade` forma rótulo; `acao` 
 `ENTRADA_FILA`, `EMERGENCIA_IMEDIATA`, `CHAMADA`, `SAIDA_FILA_INICIO`, `AUSENCIA_RECHAMADA`, `SAIDA_AUSENCIA_DEFINITIVA`, `FIM_ATENDIMENTO`, `REAVALIACAO` e `ALERTA_SLA`.
 
 Não se deve confundir saída da fila com conclusão: o paciente sai ao começar atendimento, mas só conclui quando há registro de fim. Emergência não entra artificialmente na fila regular.
+
+`BancoDados.salas_ocupadas(conexao)` lê a sala na última chamada dos pacientes ativos. `ServicoTriagem.salas_ocupadas()` disponibiliza essa consulta para a interface. Ausência, conclusão ou encaminhamento P1 liberam a sala pela mudança do estado.

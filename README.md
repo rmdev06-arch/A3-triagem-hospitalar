@@ -40,3 +40,11 @@ Fluxograma de referência: [Miro](https://miro.com/app/board/uXjVHkZ_DIw=/).
 Apresentação final: 24/11/2026.
 
 A exportação Excel bloqueia edição de células e alteração da estrutura das abas. Os filtros continuam disponíveis. Essa proteção não torna a cópia baixada inviolável; os registros oficiais permanecem no banco do aplicativo.
+
+## Atendimento por consultório
+
+Selecione um dos três consultórios livres na fila e chame o próximo paciente. Cada consultório recebe uma chamada ou atendimento por vez; a prioridade P1–P5, o desempate e a cota de justiça continuam iguais. P1 mantém o encaminhamento emergencial separado.
+
+A reavaliação permite chamar/rechamar quem estiver na vez, respeitando o intervalo de dois minutos após ausência. O cadastro abre diretamente o formulário após escolher o fluxo. A exportação protegida usa `Atendimentos - DD-MM-AAAA.xlsx`.
+
+A sala é registrada nos detalhes do evento de chamada, sem migração do banco. Registros antigos sem sala são associados ao Consultório 1. A estimativa de espera considera três consultórios e a duração média; não representa garantia de horário.

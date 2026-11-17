@@ -222,6 +222,50 @@ class TestServico(unittest.TestCase):
         self.assertEqual(fila[0]["Prioridade"], "P2")
         self.assertEqual(len(self.banco.historico()), 200)
 
+    def test_salas_independentes_persistem_e_liberam(self):
+        antigo = self.cadastrar(4)
+        urgente = self.cadastrar(2)
+        self.assertEqual(self.servico.chamar_proximo(sala="Consultório 2").id, urgente.id)
+        self.assertEqual(self.servico.chamar_proximo(sala="Consultório 1").id, antigo.id)
+        novo = ServicoTriagem(BancoDados(self.caminho), self.relogio)
+        self.assertEqual(novo.salas_ocupadas(), {"Consultório 1": antigo.id, "Consultório 2": urgente.id})
+        with self.assertRaises(ValueError):
+            novo.chamar_proximo(sala="Consultório 2")
+        novo.iniciar(urgente.id)
+        novo.finalizar(urgente.id, "Atendimento concluído")
+        self.assertNotIn("Consultório 2", novo.salas_ocupadas())
+        novo.registrar_ausencia(antigo.id)
+        self.assertEqual(novo.salas_ocupadas(), {})
+
+    def test_reavaliacao_nao_permite_furar_fila(self):
+        p4 = self.cadastrar(4)
+        p2 = self.cadastrar(2)
+        with self.assertRaises(ValueError):
+            self.servico.chamar_proximo(sala="Consultório 2", paciente_id=p4.id)
+        self.assertEqual(self.servico.salas_ocupadas(), {})
+        self.assertEqual(self.servico.chamar_proximo(sala="Consultório 2", paciente_id=p2.id).id, p2.id)
+        self.servico.reavaliar(p2.id, 1, "Equipe", "Agravamento fictício")
+        self.assertEqual(self.servico.salas_ocupadas(), {})
+
+    def test_sala_rollback_e_validacao(self):
+        self.cadastrar()
+        with self.assertRaises(ValueError):
+            self.servico.chamar_proximo(sala="Inexistente")
+        with patch.object(self.banco, "registrar", side_effect=RuntimeError("Falha simulada")):
+            with self.assertRaises(RuntimeError):
+                self.servico.chamar_proximo(sala="Consultório 3")
+        self.assertEqual(self.servico.salas_ocupadas(), {})
+        self.assertEqual(self.servico.listar()[0].estado, "AGUARDANDO")
+
+    def test_estimativa_considera_tres_salas(self):
+        for _ in range(4):
+            self.cadastrar()
+        self.assertEqual([l["Estimativa (min)"] for l in self.servico.painel()], [0, 0, 0, 10])
+        for sala in ("Consultório 1", "Consultório 2", "Consultório 3"):
+            self.servico.chamar_proximo(sala=sala)
+        esperando = next(l for l in self.servico.painel() if l["Estado"] == "AGUARDANDO")
+        self.assertEqual(esperando["Estimativa (min)"], 10)
+
 
 if __name__ == "__main__":
     unittest.main()
